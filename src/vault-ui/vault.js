@@ -1256,7 +1256,7 @@ for (const [attr, key] of [["accent-choice", "accent"], ["text-size", "textSize"
 function renderUiPrefs() {
   const prefs = globalThis.keybitUi?.get() ?? {};
   for (const [attr, key] of [["accent-choice", "accent"], ["text-size", "textSize"], ["density", "density"]])
-    for (const button of all(`[data-${attr}]`)) button.setAttribute("aria-checked", String(button.dataset[attr.replace(/-./g, s => s[1].toUpperCase())] === (prefs[key] ?? { accent: "green", textSize: "default", density: "comfortable" }[key])));
+    for (const button of all(`[data-${attr}]`)) button.setAttribute("aria-checked", String(button.dataset[attr.replace(/-./g, s => s[1].toUpperCase())] === (prefs[key] ?? { accent: "blue", textSize: "default", density: "comfortable" }[key])));
 }
 async function renderSettings() {
   renderTheme();

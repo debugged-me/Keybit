@@ -11,35 +11,35 @@ const PAGE_START = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KeyBit portable vault</title>
 <style>
-  :root { color-scheme: light dark; --accent: #2e6b4f; --surface: #fff; --text: #1c2321; --muted: #5a6660; --border: #dfe5e1; --warn-bg: #fcf0d3; --warn-text: #7a4d08; }
-  @media (prefers-color-scheme: dark) { :root { --surface: #1a201d; --text: #e6ebe8; --muted: #9aa8a1; --border: #33403a; --warn-bg: #3d3315; --warn-text: #edd08a; } }
+  :root { color-scheme: light dark; --accent: #0038a8; --surface: #fff; --text: #0a0a0a; --muted: #5a5a58; --border: #d1d8e6; --ink: #0a0a0a; --warn-bg: #ffe8a3; --warn-text: #6b4e00; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #0096ff; --surface: #161616; --text: #ffffff; --muted: rgb(255 255 255 / 62%); --border: rgb(255 255 255 / 18%); --warn-bg: rgb(255 207 74 / 13%); --warn-text: #ffd97a; } }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; font: 400 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--border); color: var(--text); display: grid; place-items: center; padding: 24px; }
-  .card { width: min(560px, 100%); padding: 32px 30px; border-radius: 18px; background: var(--surface); box-shadow: 0 10px 40px #0002; }
+  body { margin: 0; min-height: 100vh; font: 400 15px/1.5 "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0a0a0a; color: var(--text); display: grid; place-items: center; padding: 24px; }
+  .card { width: min(560px, 100%); padding: 32px 30px; border-radius: 0; border: 1px solid var(--ink); background: var(--surface); box-shadow: 8px 8px 0 0 var(--accent); }
   .gate { text-align: center; }
-  h1 { margin: 0 0 4px; font-size: 21px; letter-spacing: -.3px; }
+  h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -.025em; }
   .sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
-  label { display: block; margin: 14px 0 6px; font-size: 12.5px; font-weight: 600; text-align: left; }
-  input[type=password] { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text); font: inherit; }
-  input[type=password]:focus { border-color: var(--accent); outline: none; }
-  button.primary { width: 100%; margin-top: 14px; padding: 11px; border: 0; border-radius: 9px; background: var(--accent); color: #fff; font: 600 14px/1 inherit; cursor: pointer; }
-  button.primary:hover { filter: brightness(1.08); }
-  .msg { min-height: 18px; margin: 10px 0 0; color: #b2493a; font-size: 12.5px; }
-  .warn { margin: 14px 0 0; padding: 9px 12px; border-radius: 9px; background: var(--warn-bg); color: var(--warn-text); font-size: 12px; text-align: left; }
+  label { display: block; margin: 14px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; }
+  input[type=password] { width: 100%; padding: 10px 12px; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); color: var(--text); font: inherit; }
+  input[type=password]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px #e8f1ff; }
+  button.primary { width: 100%; margin-top: 14px; padding: 12px; border: 1px solid var(--accent); border-radius: 0; background: var(--accent); color: #fff; font: 700 14px/1 inherit; cursor: pointer; }
+  button.primary:hover { filter: brightness(.92); }
+  .msg { min-height: 18px; margin: 10px 0 0; color: #bd211c; font-size: 12.5px; }
+  .warn { margin: 14px 0 0; padding: 9px 12px; border-left: 4px solid var(--warn-text); border-radius: 0; background: var(--warn-bg); color: var(--warn-text); font-size: 12px; text-align: left; }
   #vault { width: min(720px, 100%); }
   #vault > header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
-  #vault h1 { font-size: 19px; }
-  #count { color: var(--muted); font-size: 12.5px; }
-  .item { margin: 0 0 10px; padding: 14px 16px; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 6px #0001; }
-  .item h3 { margin: 0; font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
-  .tag { padding: 1px 7px; border-radius: 999px; background: var(--warn-bg); color: var(--warn-text); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+  #vault h1 { font-size: 19px; color: #fff; }
+  #count { color: rgb(255 255 255 / 62%); font-size: 12.5px; }
+  .item { margin: 0 0 10px; padding: 14px 16px; border-radius: 0; border: 1px solid var(--ink); background: var(--surface); box-shadow: 4px 4px 0 0 rgb(0 0 0 / .85); }
+  .item h3 { margin: 0; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .tag { padding: 2px 7px 1px; border-radius: 0; background: var(--warn-bg); color: var(--warn-text); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
   .row { display: flex; gap: 10px; margin-top: 6px; font-size: 13px; }
   .row .k { width: 84px; flex-shrink: 0; color: var(--muted); font-size: 11.5px; padding-top: 1px; text-transform: uppercase; letter-spacing: .4px; }
   .row .v { flex: 1; word-break: break-word; }
   .row .v code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
   .row .v button { margin-left: 8px; border: 0; background: none; color: var(--accent); font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 0; }
   .notes { white-space: pre-wrap; }
-  .foot { margin-top: 20px; color: var(--muted); font-size: 11px; text-align: center; }
+  .foot { margin-top: 20px; color: rgb(255 255 255 / 55%); font-size: 11px; text-align: center; }
 </style>
 </head>
 <body>

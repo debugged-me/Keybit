@@ -2,22 +2,26 @@
    scrolls, so the footer is never clipped and the popup never grows a second scrollbar. */
 body { width: 380px; max-height: 600px; display: flex; flex-direction: column; overflow: hidden; }
 .header, .footer { flex-shrink: 0; }
-.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px 9px 16px; border-bottom: 1px solid var(--border); }
+/* The chrome strip echoes about.bettergov.ph's fixed ink header: black in both themes. */
+.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px 9px 16px; border-bottom: 2px solid var(--accent); background: #0a0a0a; color: #fff; }
+.header .brand h1 { color: #fff; }
+.header .icon-button { color: rgb(255 255 255 / 66%); }
+.header .icon-button:hover:not(:disabled) { background: rgb(255 255 255 / 12%); color: #fff; }
 .popup .brand-icon { width: 22px; height: 22px; }
-.popup .brand h1 { font-size: 14px; }
+.popup .brand h1 { font-size: 14px; letter-spacing: -.01em; }
 .header-actions { display: flex; align-items: center; gap: 2px; }
 @media (min-width: 460px) {
   body.popup { width: auto; min-width: 360px; min-height: 100vh; max-height: none; overflow: auto; }
   .rows { max-height: none; }
 }
-.status-pill { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; padding: 3px 10px; border-radius: 999px; background: var(--subtle); color: var(--muted); font-size: 11px; font-weight: 600; }
-.status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
-.status-pill.unlocked { background: var(--accent-soft); color: var(--accent); }
-.status-pill.unlocked::before { background: #35a06b; box-shadow: 0 0 0 3px #35a06b2b; }
-#toggle-generator[aria-expanded="true"] { background: var(--accent-soft); color: var(--accent); }
+.status-pill { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; padding: 3px 9px 2px; border-radius: 0; background: rgb(255 255 255 / 10%); color: rgb(255 255 255 / 72%); font-family: var(--font-ui); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 0; background: rgb(255 255 255 / 35%); }
+.status-pill.unlocked { background: var(--accent); color: var(--accent-text); }
+.status-pill.unlocked::before { background: #ffcf4a; box-shadow: none; }
+#toggle-generator[aria-expanded="true"] { background: var(--accent); color: var(--accent-text); }
 main { flex: 1 1 auto; min-height: 0; padding: 10px 14px 14px; overflow-y: auto; }
 
-.generator-drawer { margin-bottom: 10px; padding: 12px; border-radius: var(--r-lg); background: var(--subtle); }
+.generator-drawer { margin-bottom: 10px; padding: 12px; border: 1px solid var(--border-strong); border-radius: 0; background: var(--subtle); }
 .generator-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .generator-actions .primary-button, .generator-actions .secondary-button { min-height: 30px; padding: 4px 12px; }
 .generator-actions .length { margin-left: auto; font-size: 11.5px; }
@@ -25,9 +29,9 @@ main { flex: 1 1 auto; min-height: 0; padding: 10px 14px 14px; overflow-y: auto;
 /* The current-tab context is a flat strip with an edge-to-edge hairline, not a boxed card. */
 .site-card { margin: 0 -14px 10px; padding: 2px 14px 10px; border-bottom: 1px solid var(--border); }
 .site-row { display: flex; align-items: center; gap: 10px; }
-.site-row .tile { width: 32px; height: 32px; font-size: 14px; border-radius: 9px; }
+.site-row .tile { width: 32px; height: 32px; font-size: 14px; border-radius: 0; }
 .site-text { flex: 1; min-width: 0; }
-.site-name { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; letter-spacing: -.1px; overflow-wrap: anywhere; }
+.site-name { font-family: var(--font-display); font-size: 14px; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .site-text .muted { font-size: 12px; }
 
 
@@ -36,20 +40,20 @@ main { flex: 1 1 auto; min-height: 0; padding: 10px 14px 14px; overflow-y: auto;
 #unlocked { padding-top: 10px; }
 /* This site / All logins scope tabs sit right under the search box. */
 .scope-tabs { display: flex; width: 100%; margin-top: 10px; }
-.scope-tabs button { flex: 1; text-align: center; padding-block: 4px; }
+.scope-tabs button { flex: 1; text-align: center; padding-block: 5px; }
 .section-title { display: flex; align-items: center; justify-content: space-between; margin: 12px 2px 2px; }
-.section-title h2 { color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .15px; }
+.section-title h2 { color: var(--muted); font-family: var(--font-ui); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .rows { display: flex; flex-direction: column; gap: 2px; }
-.login-item { display: flex; align-items: center; gap: 10px; padding: 7px 6px 7px 8px; border-radius: var(--r-md); transition: background .1s, transform .08s ease-out; }
+.login-item { display: flex; align-items: center; gap: 10px; padding: 7px 6px 7px 8px; border-radius: 0; transition: background .1s, transform .08s ease-out; }
 /* The login's live 2FA code sits under the name — click copies it. */
-.totp-inline { display: inline-block; margin-top: 1px; padding: 0; border: 0; background: transparent; color: var(--accent); font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .6px; }
+.totp-inline { display: inline-block; margin-top: 1px; padding: 0; border: 0; background: transparent; color: var(--accent); font: 700 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .6px; }
 .totp-inline:hover { text-decoration: underline; text-underline-offset: 3px; }
 .login-item:hover, .login-item:focus-visible { background: var(--hover); }
 .login-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .login-item[data-fill] { cursor: pointer; }
 .login-item .details { flex: 1; min-width: 0; }
 .login-item .primary, .login-item .secondary { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.login-item .primary { font-weight: 600; }
+.login-item .primary { font-weight: 700; }
 .login-item .secondary { color: var(--muted); font-size: 12px; }
 .row-actions { display: flex; align-items: center; gap: 0; }
 .row-actions .icon-button { width: 28px; height: 28px; }
@@ -64,15 +68,15 @@ main { flex: 1 1 auto; min-height: 0; padding: 10px 14px 14px; overflow-y: auto;
 .env-chip { min-height: 22px; padding: 2px 9px; font-size: 11px; }
 /* Production is always marked, pressed or not. */
 .env-chip.production { border-color: var(--danger); color: var(--danger); }
-.env-chip.production[aria-pressed="true"] { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
-.env-chip.confirming { background: var(--danger); color: var(--accent-text); border-color: var(--danger); font-weight: 600; }
+.env-chip.production[aria-pressed="true"] { background: var(--danger); color: #fff; border-color: var(--danger); }
+.env-chip.confirming { background: var(--danger); color: #fff; border-color: var(--danger); font-weight: 700; }
 /* The top match gets the solid, labeled fill button. */
 #matches > .login-item:first-child [data-action="fill"]:not(:disabled),
 #matches > .login-block:first-child > .login-item [data-action="fill"]:not(:disabled) {
-  display: inline-flex; align-items: center; gap: 5px; width: auto; height: 28px; padding: 0 11px; border-radius: 999px;
-  background: var(--accent); color: var(--accent-text); box-shadow: var(--shadow-sm); opacity: 1; }
+  display: inline-flex; align-items: center; gap: 5px; width: auto; height: 28px; padding: 0 11px; border-radius: 0;
+  background: var(--accent); color: var(--accent-text); box-shadow: none; opacity: 1; font-family: var(--font-ui); }
 #matches > .login-item:first-child [data-action="fill"]:not(:disabled)::after,
-#matches > .login-block:first-child > .login-item [data-action="fill"]:not(:disabled)::after { content: "Fill"; font-size: 12px; font-weight: 700; }
+#matches > .login-block:first-child > .login-item [data-action="fill"]:not(:disabled)::after { content: "Fill"; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
 #matches > .login-item:first-child [data-action="fill"]:hover:not(:disabled),
 #matches > .login-block:first-child > .login-item [data-action="fill"]:hover:not(:disabled) { background: var(--accent-hover); }
 .rows .empty { padding: 14px 8px; text-align: left; font-size: 12.5px; }
@@ -81,18 +85,18 @@ main { flex: 1 1 auto; min-height: 0; padding: 10px 14px 14px; overflow-y: auto;
 html.dialog-open body.popup { min-height: 590px; }
 .popup .modal { max-height: calc(100vh - 16px); }
 .popup .modal-header { padding: 12px 16px 0; }
-.popup .modal-header h2 { font-size: 16px; }
+.popup .modal-header h2 { font-size: 17px; }
 .popup .modal-body { padding: 0 16px 4px; }
 .popup .modal-footer { padding: 10px 16px; }
 .popup .modal label { margin: 10px 0 5px; }
 .popup .modal input:not([type]), .popup .modal input[type="password"], .popup .modal input[type="text"], .popup .modal select { min-height: 34px; padding-top: 6px; padding-bottom: 6px; }
 .popup .modal .scope-preview { margin-top: 6px; }
 .popup .modal .strength { margin-top: 10px; }
-.footer { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--border); }
+.footer { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--border); background: var(--surface); font-size: 11.5px; }
 .popup .message { top: 10px; width: calc(100% - 24px); max-width: none; text-align: center; }
 /* Site rules: a small disclosure under the site card. */
 .site-rules { border-top: 1px solid var(--border); margin-top: 8px; padding: 8px 4px 2px; }
-.rules-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.rules-title { font-family: var(--font-ui); font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
 .site-rules .rule { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; cursor: pointer; }
 .site-rules .rule.sub { padding-left: 20px; }
 .site-rules .rule input { accent-color: var(--accent); }

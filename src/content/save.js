@@ -34,7 +34,7 @@
     frame.title = "Save login to KeyBit";
     frame.src = chrome.runtime.getURL(`src/inline/save.html#${token}`);
     frame.referrerPolicy = "no-referrer";
-    Object.assign(frame.style, { width: "100%", height: "100%", border: "0", borderRadius: "12px", boxShadow: "0 12px 32px #0000002e, 0 2px 6px #0000001a", colorScheme: "light dark" });
+    Object.assign(frame.style, { width: "100%", height: "100%", border: "0", borderRadius: "0", boxShadow: "8px 8px 0 0 rgb(10 10 10 / .9)", colorScheme: "light dark" });
     shadow.append(frame); document.documentElement.append(host);
     const frameWindow = frame.contentWindow;
     events = new AbortController();

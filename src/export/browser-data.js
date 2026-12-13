@@ -82,13 +82,13 @@ export function historyHtml(rows) {
 <meta charset="utf-8">
 <title>KeyBit history export</title>
 <style>
-  body { margin: 32px; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  h1 { font-size: 18px; }
-  p { color: #666; }
+  body { margin: 32px; font: 14px/1.5 "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0a0a0a; }
+  h1 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; border-left: 8px solid #0038a8; padding-left: 14px; }
+  p { color: #5a5a58; }
   table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 6px 10px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; word-break: break-word; }
-  th { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
-  .url { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: #555; user-select: all; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid #d1d8e6; text-align: left; vertical-align: top; word-break: break-word; }
+  th { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: #5a5a58; }
+  .url { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: #5a5a58; user-select: all; }
 </style>
 </head>
 <body>

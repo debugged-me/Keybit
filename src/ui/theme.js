@@ -37,7 +37,7 @@
   };
   globalThis.keybitUi = {
     get: () => ({
-      accent: document.documentElement.getAttribute("data-accent") ?? "green",
+      accent: document.documentElement.getAttribute("data-accent") ?? "blue",
       textSize: document.documentElement.getAttribute("data-text-size") ?? "default",
       density: document.documentElement.getAttribute("data-density") ?? "comfortable"
     }),
