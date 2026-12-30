@@ -125,7 +125,7 @@ svg { flex-shrink: 0; }
 .generated { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .3px; word-break: break-all; }
 
 .search { position: relative; display: flex; align-items: center; margin: 0; font-weight: 400; }
-.search svg { position: absolute; left: 13px; color: var(--muted); pointer-events: none; }
+.search svg { position: absolute; top: 50%; left: 13px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 .search input { padding-left: 36px; min-height: 36px; border-color: var(--border); border-radius: 0; background: var(--subtle); }
 .search input:focus { background: var(--surface); border-color: var(--accent); }
 

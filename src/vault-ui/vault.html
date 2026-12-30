@@ -29,22 +29,22 @@
       <div class="nav-scroll">
         <div class="nav-group">
           <p class="nav-heading">Vault</p>
-          <button class="nav-item" type="button" title="All logins" data-view="logins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>All logins</span><span id="count-logins" class="count"></span></button>
-      <button class="nav-item" type="button" title="Favorites" data-view="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg><span>Favorites</span><span id="count-favorites" class="count"></span></button>
+          <button class="nav-item" type="button" title="All logins" data-view="logins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h13M8 12h13M8 20h13M3 4h.01M3 12h.01M3 20h.01"/></svg><span>All logins</span><span id="count-logins" class="count"></span></button>
+      <button class="nav-item" type="button" title="Favorites" data-view="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.4 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 10l6.2-.9z"/></svg><span>Favorites</span><span id="count-favorites" class="count"></span></button>
       <button class="nav-item" type="button" title="Secure notes" data-view="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5M8 13h8M8 17h6"/></svg><span>Secure notes</span><span id="count-notes" class="count"></span></button>
-      <button class="nav-item" type="button" title="Cards &amp; IDs" data-view="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M7 15h3"/></svg><span>Cards &amp; IDs</span><span id="count-cards" class="count"></span></button>
+      <button class="nav-item" type="button" title="Cards &amp; IDs" data-view="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M7 15h3"/></svg><span>Cards &amp; IDs</span><span id="count-cards" class="count"></span></button>
       <button class="nav-item" type="button" title="Developer secrets" data-view="secrets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9 12h6M12 9v6"/></svg><span>Developer secrets</span><span id="count-secrets" class="count"></span></button>
-      <button id="nav-passkeys" class="nav-item" type="button" title="Passkeys" data-view="passkeys" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg><span>Passkeys</span><span id="count-passkeys" class="count"></span></button>
-      <button class="nav-item" type="button" title="Recently deleted" data-view="trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/><path d="M10 11v6M14 11v6"/></svg><span>Recently deleted</span><span id="count-trash" class="count"></span></button>
+      <button id="nav-passkeys" class="nav-item" type="button" title="Passkeys" data-view="passkeys" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="16" r="4"/><path d="M10.8 13.2 20 4M16 8l3 3M14 10l2 2"/></svg><span>Passkeys</span><span id="count-passkeys" class="count"></span></button>
+      <button class="nav-item" type="button" title="Recently deleted" data-view="trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M9 5V3h6v2M6 5v15a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V5"/><path d="M10 10v7M14 10v7"/></svg><span>Recently deleted</span><span id="count-trash" class="count"></span></button>
         </div>
         <div id="projects-nav" class="nav-group" hidden><p class="nav-heading">Projects</p><div id="project-items"></div></div>
         <div class="nav-group">
           <p class="nav-heading">Tools</p>
           <button class="nav-item" type="button" title="Security Center" data-view="health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span>Security Center</span><span id="count-health" class="count warn" hidden></span></button>
-      <button class="nav-item" type="button" title="Generator" data-view="generator"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg><span>Generator</span></button>
-      <button class="nav-item" type="button" title="Import" data-view="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg><span>Import</span></button>
+      <button class="nav-item" type="button" title="Generator" data-view="generator"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="16" r="4"/><path d="M10.8 13.2 20 4M16 8l3 3M14 10l2 2"/></svg><span>Generator</span></button>
+      <button class="nav-item" type="button" title="Import" data-view="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Import</span></button>
       <button class="nav-item" type="button" title="Backup" data-view="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M6 9v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9M10 13h4"/></svg><span>Backup</span><span id="backup-dot" class="dot" title="No recent backup" hidden></span></button>
-      <button class="nav-item" type="button" title="Settings" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+      <button class="nav-item" type="button" title="Settings" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.7273) translate(-12 -12)"><circle cx="12" cy="12" r="3" vector-effect="non-scaling-stroke"/><path vector-effect="non-scaling-stroke" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></svg><span>Settings</span></button>
       <button id="nav-sites" class="nav-item" type="button" title="Site rules" data-view="sites" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Site rules</span><span id="count-sites" class="count"></span></button>
         </div>
       </div>
@@ -60,7 +60,7 @@
         <div class="spacer"></div>
       <div id="header-actions" class="content-actions" hidden>
         <div class="menu-anchor">
-          <button id="autolock" class="icon-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="autolock-menu" title="Auto-lock: Never" aria-label="Auto-lock: Never"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></button>
+          <button id="autolock" class="icon-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="autolock-menu" title="Auto-lock: Never" aria-label="Auto-lock: Never"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M9 4h6"/></svg></button>
           <div id="autolock-menu" class="menu" role="menu" aria-label="Lock after inactivity" hidden>
             <p class="menu-title">Lock after inactivity</p>
             <button type="button" role="menuitemradio" data-minutes="0">Never</button>
@@ -72,7 +72,7 @@
             <p class="menu-note">Browser exit locks unless “Stay unlocked across restarts” is enabled.</p>
           </div>
         </div>
-        <button id="lock" class="icon-button" type="button" title="Lock now" aria-label="Lock now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+        <button id="lock" class="icon-button" type="button" title="Lock now" aria-label="Lock now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
       </div>
       </header>
       <section id="view-logins" class="view logins-view">
@@ -134,8 +134,8 @@
                     <button type="button" role="menuitemradio" data-sort="updated">Recently updated</button>
                   </div>
                 </div>
-                <button id="add-id" class="secondary-button" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add ID</span></button>
-                <button id="add-login" class="primary-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="add-label">Add login</span></button>
+                <button id="add-id" class="secondary-button" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Add ID</span></button>
+                <button id="add-login" class="primary-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span id="add-label">Add login</span></button>
               </div>
             </div>
             <div id="backup-banner" class="banner" hidden>
@@ -292,7 +292,7 @@
   </div>
 
   <dialog id="share-dialog" class="modal small" aria-labelledby="share-title">
-    <button class="icon-button modal-close" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="icon-button modal-close" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
     <form id="share-form" autocomplete="off" novalidate>
       <header class="modal-header"><h2 id="share-title">Share this item</h2></header>
       <div class="modal-body">
@@ -304,7 +304,7 @@
     </form>
   </dialog>
   <dialog id="kit-dialog" class="modal" aria-labelledby="kit-title">
-    <button class="icon-button modal-close" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="icon-button modal-close" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
     <form id="kit-form" autocomplete="off" novalidate>
       <header class="modal-header"><h2 id="kit-title">Create a recovery kit</h2></header>
       <div class="modal-body">
@@ -327,7 +327,7 @@
     </form>
   </dialog>
   <dialog id="recover-dialog" class="modal" aria-labelledby="recover-title">
-    <button class="icon-button modal-close" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="icon-button modal-close" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
     <form id="recover-form" autocomplete="off" novalidate>
       <header class="modal-header"><h2 id="recover-title">Recover with shares</h2></header>
       <div class="modal-body">
@@ -342,7 +342,7 @@
     </form>
   </dialog>
   <dialog id="env-dialog" class="modal" aria-labelledby="env-title">
-    <header class="modal-header"><h2 id="env-title">Environments</h2><button id="env-close" class="icon-button" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <header class="modal-header"><h2 id="env-title">Environments</h2><button id="env-close" class="icon-button" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button></header>
     <div class="modal-body">
       <p class="hint">Addresses the popup environment switcher jumps between for this project.</p>
       <div id="env-fields"></div>
@@ -350,7 +350,7 @@
     <footer class="modal-footer"><span class="spacer"></span><button id="env-done" class="primary-button" type="button">Done</button></footer>
   </dialog>
   <dialog id="password-dialog" class="modal small" aria-labelledby="password-dialog-title">
-    <button class="icon-button modal-close" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="icon-button modal-close" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
     <form id="password-form" autocomplete="off" novalidate>
       <header class="modal-header"><h2 id="password-dialog-title">Change master password</h2></header>
       <div class="modal-body">

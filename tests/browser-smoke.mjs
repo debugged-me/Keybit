@@ -32,8 +32,10 @@ try {
   })()`);
   await browser.trustedClick(vault.session, "#save");
   await browser.waitFor(vault.session, `!document.querySelector('#login-dialog').open && [...document.querySelectorAll('.item-row .primary')].some(n => n.textContent.includes('Browser smoke API'))`);
+  await browser.evaluate(vault.session, `globalThis.keybitTheme?.set('light') ?? document.documentElement.setAttribute('data-theme', 'light')`);
   const accent = await browser.evaluate(vault.session, `(async () => {
     const probe = document.querySelector('.primary-button');
+    await new Promise(resolve => setTimeout(resolve, 180));
     const red = getComputedStyle(probe).backgroundColor;
     await globalThis.keybitUi.set('accent', 'ink');
     await new Promise(resolve => setTimeout(resolve, 180));
