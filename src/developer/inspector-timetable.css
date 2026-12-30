@@ -1,0 +1,41 @@
+/* Pocket timetable developer report. */
+body.app { background: var(--bg); font-family: var(--font-ui); }
+.inspector { max-width: 980px; padding-top: 22px; }
+.page-head { padding: 12px 16px; border: 1px solid var(--carbon); border-radius: var(--r-sm); background: var(--gold); color: var(--carbon); }
+.page-head-text h1 { font-size: 30px; font-weight: 700; letter-spacing: 0; line-height: 1; text-transform: uppercase; }
+.page-sub { color: #465f56; font-family: var(--font-semi); font-weight: 600; }
+.page-head .secondary-button { border-color: var(--carbon); color: var(--carbon); border-radius: 2px; font-family: var(--font-semi); }
+.page-head .secondary-button:hover:not(:disabled) { background: rgb(23 22 20 / .10); }
+.site-card, .frame-card, .empty-state { border-radius: var(--r-sm); border-color: var(--carbon); background: var(--surface); box-shadow: none; }
+.site-card { padding: 10px 14px; background: var(--slate); color: var(--ivory); }
+.site-card .tile { width: 46px; height: 31px; border-radius: 2px; transform: skewX(-9deg); font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+.site-card .tile > * { transform: skewX(9deg); }
+.site-name { font-size: 22px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+.site-card .muted { color: rgb(238 248 242 / .70); font-family: var(--font-mono); }
+.frame-card { overflow: hidden; }
+.frame-head { background: var(--slate); color: var(--ivory); border-bottom: 2px solid var(--carbon); }
+.frame-head h2 { font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+.frame-head .origin { color: rgb(238 248 242 / .72); font-family: var(--font-mono); }
+.frame-summary { font-family: var(--font-semi); border-bottom-color: var(--border-strong); }
+.field-table { font-family: var(--font-semi); font-variant-numeric: tabular-nums; }
+.field-table th { background: var(--slate); color: var(--ivory); font-family: var(--font-semi); }
+.field-table td { border-top-color: var(--border); }
+.field-name, .chiplet { font-family: var(--font-mono); }
+.chiplet { border-radius: 2px; }
+.chiplet.role { background: var(--accent); border-color: transparent; color: var(--accent-text); }
+.findings h3 { font-family: var(--font-display); font-size: 15px; letter-spacing: .04em; }
+.empty-state { border-radius: var(--r-sm); background: var(--surface); font-family: var(--font-semi); }
+.empty-title { font-family: var(--font-display); font-size: 22px; text-transform: uppercase; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page-head { background: #17211e; color: var(--text); border-color: #000; }
+  :root:not([data-theme="light"]) .page-head-text h1 { color: var(--gold); }
+  :root:not([data-theme="light"]) .page-sub { color: var(--muted); }
+  :root:not([data-theme="light"]) .page-head .secondary-button { border-color: var(--gold); color: var(--gold); }
+  :root:not([data-theme="light"]) .site-card, :root:not([data-theme="light"]) .frame-head, :root:not([data-theme="light"]) .field-table th { background: #3a5751; }
+}
+:root[data-theme="dark"] .page-head { background: #17211e; color: var(--text); border-color: #000; }
+:root[data-theme="dark"] .page-head-text h1 { color: var(--gold); }
+:root[data-theme="dark"] .page-sub { color: var(--muted); }
+:root[data-theme="dark"] .page-head .secondary-button { border-color: var(--gold); color: var(--gold); }
+:root[data-theme="dark"] .site-card, :root[data-theme="dark"] .frame-head, :root[data-theme="dark"] .field-table th { background: #3a5751; }

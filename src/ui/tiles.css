@@ -1,21 +1,21 @@
-/* Site tiles: the site's favicon (Chrome's local cache) over a letter on one of eight tones drawn
-   from the about.bettergov.ph palette — service blue, azure, flag gold, ink and signal red. */
-.tile { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 0; font-family: "Inter Tight", Arial, sans-serif; font-weight: 800; font-size: 14px; line-height: 1; background: var(--tile-bg); color: var(--tile-fg); box-shadow: inset 0 0 0 1px #00000014; }
+/* Site tiles: the site's favicon (Chrome's local cache) over a two-letter carrier code on
+   the Pocket timetable label tones — slate, eucalyptus, bottle green, vermilion, ivory and carbon. */
+.tile { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 0; font-family: "Barlow Condensed", Arial, sans-serif; font-weight: 800; font-size: 14px; line-height: 1; background: var(--tile-bg); color: var(--tile-fg); box-shadow: inset 0 0 0 1px #00000014; }
 .tile .favicon { position: absolute; inset: 0; width: 100%; height: 100%; padding: 3px; object-fit: contain; border-radius: inherit; box-sizing: border-box; }
 .tile.has-icon { color: transparent; }
 .tile svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tone-0 { --tile-bg: #e8f1ff; --tile-fg: #0038a8; } .tone-1 { --tile-bg: #e3ecfa; --tile-fg: #002b82; }
-.tone-2 { --tile-bg: #ffe8a3; --tile-fg: #6b4e00; } .tone-3 { --tile-bg: #fbeae8; --tile-fg: #bd211c; }
-.tone-4 { --tile-bg: #e6eaf1; --tile-fg: #2a2a28; } .tone-5 { --tile-bg: #daedff; --tile-fg: #0064d2; }
-.tone-6 { --tile-bg: #e9e9e7; --tile-fg: #0a0a0a; } .tone-7 { --tile-bg: #fbe9dc; --tile-fg: #8a4b12; }
+.tone-0 { --tile-bg: #1d6547; --tile-fg: #eef8f2; } .tone-1 { --tile-bg: #29443f; --tile-fg: #c6e7d8; }
+.tone-2 { --tile-bg: #536f64; --tile-fg: #eef8f2; } .tone-3 { --tile-bg: #c6e7d8; --tile-fg: #17211e; }
+.tone-4 { --tile-bg: #eef8f2; --tile-fg: #29443f; } .tone-5 { --tile-bg: #5f7f72; --tile-fg: #eef8f2; }
+.tone-6 { --tile-bg: #d4e2db; --tile-fg: #29443f; } .tone-7 { --tile-bg: #c43d2d; --tile-fg: #eef8f2; }
 .tone-key { --tile-bg: var(--accent); --tile-fg: var(--accent-text); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile { box-shadow: inset 0 0 0 1px #ffffff12; }
-:root:not([data-theme="light"]) .tone-0 { --tile-bg: #0e2547; --tile-fg: #7db8ff; } :root:not([data-theme="light"]) .tone-1 { --tile-bg: #10203c; --tile-fg: #9cc3f5; }
-:root:not([data-theme="light"]) .tone-2 { --tile-bg: #3d2f08; --tile-fg: #ffcf4a; } :root:not([data-theme="light"]) .tone-3 { --tile-bg: #3c1512; --tile-fg: #ff9085; }
-:root:not([data-theme="light"]) .tone-4 { --tile-bg: #26282e; --tile-fg: #c9ccd4; } :root:not([data-theme="light"]) .tone-5 { --tile-bg: #0d2c4d; --tile-fg: #63b4ff; }
-:root:not([data-theme="light"]) .tone-6 { --tile-bg: #2b2b29; --tile-fg: #e3e3e0; } :root:not([data-theme="light"]) .tone-7 { --tile-bg: #3a2412; --tile-fg: #f2b287; } }
+:root:not([data-theme="light"]) .tone-0 { --tile-bg: #17452f; --tile-fg: #eef8f2; } :root:not([data-theme="light"]) .tone-1 { --tile-bg: #29443f; --tile-fg: #c6e7d8; }
+:root:not([data-theme="light"]) .tone-2 { --tile-bg: #536f64; --tile-fg: #eef8f2; } :root:not([data-theme="light"]) .tone-3 { --tile-bg: #c6e7d8; --tile-fg: #17211e; }
+:root:not([data-theme="light"]) .tone-4 { --tile-bg: #eef8f2; --tile-fg: #29443f; } :root:not([data-theme="light"]) .tone-5 { --tile-bg: #5f7f72; --tile-fg: #eef8f2; }
+:root:not([data-theme="light"]) .tone-6 { --tile-bg: #d4e2db; --tile-fg: #29443f; } :root:not([data-theme="light"]) .tone-7 { --tile-bg: #c43d2d; --tile-fg: #eef8f2; } }
 :root[data-theme="dark"] .tile { box-shadow: inset 0 0 0 1px #ffffff12; }
-:root[data-theme="dark"] .tone-0 { --tile-bg: #0e2547; --tile-fg: #7db8ff; } :root[data-theme="dark"] .tone-1 { --tile-bg: #10203c; --tile-fg: #9cc3f5; }
-:root[data-theme="dark"] .tone-2 { --tile-bg: #3d2f08; --tile-fg: #ffcf4a; } :root[data-theme="dark"] .tone-3 { --tile-bg: #3c1512; --tile-fg: #ff9085; }
-:root[data-theme="dark"] .tone-4 { --tile-bg: #26282e; --tile-fg: #c9ccd4; } :root[data-theme="dark"] .tone-5 { --tile-bg: #0d2c4d; --tile-fg: #63b4ff; }
-:root[data-theme="dark"] .tone-6 { --tile-bg: #2b2b29; --tile-fg: #e3e3e0; } :root[data-theme="dark"] .tone-7 { --tile-bg: #3a2412; --tile-fg: #f2b287; }
+:root[data-theme="dark"] .tone-0 { --tile-bg: #17452f; --tile-fg: #eef8f2; } :root[data-theme="dark"] .tone-1 { --tile-bg: #29443f; --tile-fg: #c6e7d8; }
+:root[data-theme="dark"] .tone-2 { --tile-bg: #536f64; --tile-fg: #eef8f2; } :root[data-theme="dark"] .tone-3 { --tile-bg: #c6e7d8; --tile-fg: #17211e; }
+:root[data-theme="dark"] .tone-4 { --tile-bg: #eef8f2; --tile-fg: #29443f; } :root[data-theme="dark"] .tone-5 { --tile-bg: #5f7f72; --tile-fg: #eef8f2; }
+:root[data-theme="dark"] .tone-6 { --tile-bg: #d4e2db; --tile-fg: #29443f; } :root[data-theme="dark"] .tone-7 { --tile-bg: #c43d2d; --tile-fg: #eef8f2; }

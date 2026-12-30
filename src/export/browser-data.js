@@ -82,8 +82,8 @@ export function historyHtml(rows) {
 <meta charset="utf-8">
 <title>KeyBit history export</title>
 <style>
-  body { margin: 32px; font: 14px/1.5 "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0a0a0a; }
-  h1 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; border-left: 8px solid #0038a8; padding-left: 14px; }
+  body { margin: 32px; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0a0a0a; }
+  h1 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; border-bottom: 2px solid #263238; padding-bottom: 8px; }
   p { color: #5a5a58; }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 6px 10px; border-bottom: 1px solid #d1d8e6; text-align: left; vertical-align: top; word-break: break-word; }

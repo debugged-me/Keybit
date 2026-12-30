@@ -1,14 +1,15 @@
 (async () => {
   const measure = (font, text) => { const c = document.createElement('canvas').getContext('2d'); c.font = font; return Math.round(c.measureText(text).width * 100) / 100; };
   const families = [
-    { name: 'Inter Tight', font: '800 34px "Inter Tight"', sys: '800 34px -apple-system', text: 'All logins' },
-    { name: 'Archivo', font: '600 34px "Archivo"', sys: '600 34px -apple-system', text: 'Favorites — Secure notes' },
-    { name: 'Inter', font: '600 20px "Inter"', sys: '600 20px -apple-system', text: 'Security Center' },
+    { name: 'Barlow Condensed', font: '700 34px "Barlow Condensed"', sys: '700 34px -apple-system', text: 'All logins' },
+    { name: 'Barlow Semi Condensed', font: '600 34px "Barlow Semi Condensed"', sys: '600 34px -apple-system', text: 'Favorites — Secure notes' },
+    { name: 'Barlow', font: '600 20px "Barlow"', sys: '600 20px -apple-system', text: 'Security Center' },
+    { name: 'B612 Mono', font: '400 20px "B612 Mono"', sys: '400 20px ui-monospace', text: 'localhost:8080 /Keybit/' },
   ];
   const rows = [];
   let allPass = true;
   for (const f of families) {
-    let status = 'not declared', width = 0, sysWidth = 0, distinct = false;
+    let status, width = 0, sysWidth = 0, distinct = false;
     try {
       await document.fonts.load(f.font, f.text);
       const faces = [...document.fonts].filter(x => x.family === f.name);
@@ -22,6 +23,6 @@
   }
   document.querySelector('#rows').innerHTML = rows.join('');
   const v = document.querySelector('#verdict');
-  if (allPass) { v.className = 'verdict pass'; v.textContent = 'PASS — Inter Tight, Archivo and Inter are all loading from the extension. The typography is genuine.'; }
-  else { v.className = 'verdict fail'; v.textContent = 'FAIL — one or more bundled fonts are not loading. The extension is serving stale or partial files: reload it at chrome://extensions (or helium://extensions), then hard-refresh this page.'; }
+  if (allPass) { v.className = 'verdict pass'; v.textContent = 'PASS — Barlow Condensed, Barlow Semi Condensed, Barlow and B612 Mono are all loading from the extension.'; }
+  else { v.className = 'verdict fail'; v.textContent = 'FAIL — one or more bundled fonts are not loading. Reload the extension at chrome://extensions (or helium://extensions), then hard-refresh this page.'; }
 })();

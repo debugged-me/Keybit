@@ -1,0 +1,52 @@
+@import url("../ui/timetable-fonts.css");
+
+/* Pocket timetable command palette. */
+:root {
+  --gold: #c6e7d8; --slate: #29443f; --carbon: #17211e; --ivory: #eef8f2; --paper: #fbfcfa;
+  --bg: var(--gold); --surface: var(--paper); --subtle: #edf4ef; --hover: #e2ede7; --border: #a8c1b5; --border-strong: var(--carbon);
+  --text: var(--carbon); --muted: #5d6f68; --accent: var(--slate); --accent-hover: #3a5751; --accent-text: var(--ivory); --accent-soft: #d7e9e0;
+  --danger: #c43d2d; --danger-soft: #f8d8cf; --warn-bg: #f0d9ad; --warn-text: #5a421e; --focus: #1d6547;
+  --shadow-lg: 0 2px 6px rgb(23 22 20 / .22), 0 18px 46px rgb(23 22 20 / .30);
+  --r-md: 3px; --r-lg: 4px; --r-xl: 5px;
+  --font-display: "Barlow Condensed", "Barlow Semi Condensed", Arial, sans-serif;
+  --font-semi: "Barlow Semi Condensed", "Barlow", Arial, sans-serif;
+  --font-ui: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "B612 Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17211e; --surface: #29443f; --subtle: #192622; --hover: #2c403a; --border: #536f64; --border-strong: #b8cec2;
+  --text: #edf5f0; --muted: #a8bbb1; --accent: var(--gold); --accent-hover: #a9d9c3; --accent-text: var(--carbon); --accent-soft: rgb(145 207 186 / .20);
+  --danger: #f06c57; --danger-soft: rgb(196 61 45 / .24); --warn-bg: rgb(234 200 137 / .16); --warn-text: #eac889; --focus: var(--gold);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / .50), 0 18px 46px rgb(0 0 0 / .56);
+} }
+:root[data-theme="dark"] {
+  --bg: #17211e; --surface: #29443f; --subtle: #192622; --hover: #2c403a; --border: #536f64; --border-strong: #b8cec2;
+  --text: #edf5f0; --muted: #a8bbb1; --accent: var(--gold); --accent-hover: #a9d9c3; --accent-text: var(--carbon); --accent-soft: rgb(145 207 186 / .20);
+  --danger: #f06c57; --danger-soft: rgb(196 61 45 / .24); --warn-bg: rgb(234 200 137 / .16); --warn-text: #eac889; --focus: var(--gold);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / .50), 0 18px 46px rgb(0 0 0 / .56);
+}
+body { font-family: var(--font-ui); }
+.backdrop { background: rgb(23 22 20 / .48); backdrop-filter: none; }
+.palette { border-radius: var(--r-md); }
+.query-row { background: var(--gold); color: var(--carbon); border-bottom: 2px solid var(--carbon); }
+.query-row svg { color: #465f56; }
+#query { font-family: var(--font-semi); font-size: 17px; color: var(--carbon); caret-color: var(--carbon); }
+#query::placeholder { color: #465f56; font-weight: 500; }
+#results { font-family: var(--font-semi); padding: 0; }
+.row { border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); border-radius: 0; }
+.row[aria-selected="true"] { box-shadow: none; background: var(--accent); color: var(--accent-text); }
+.row[aria-selected="true"] .hint { color: color-mix(in srgb, var(--accent-text) 78%, transparent); }
+.row[aria-selected="true"] .glyph { color: var(--accent-text); }
+.pal-tile { width: 28px; height: 19px; border-radius: 2px; transform: skewX(-9deg); font-family: var(--font-display); }
+.pal-tile > * { transform: skewX(9deg); }
+.tag { border-radius: 2px; font-family: var(--font-semi); }
+.foot { border-top: 2px solid var(--carbon); background: var(--gold); color: var(--carbon); font-family: var(--font-semi); font-weight: 600; }
+.foot kbd { border-radius: 2px; font-family: var(--font-mono); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .query-row, :root:not([data-theme="light"]) .foot { background: #17211e; color: var(--text); border-color: #000; }
+  :root:not([data-theme="light"]) #query { color: var(--gold); caret-color: var(--gold); }
+  :root:not([data-theme="light"]) #query::placeholder, :root:not([data-theme="light"]) .query-row svg { color: #a8bbb1; }
+}
+:root[data-theme="dark"] .query-row, :root[data-theme="dark"] .foot { background: #17211e; color: var(--text); border-color: #000; }
+:root[data-theme="dark"] #query { color: var(--gold); caret-color: var(--gold); }
+:root[data-theme="dark"] #query::placeholder, :root[data-theme="dark"] .query-row svg { color: #a8bbb1; }

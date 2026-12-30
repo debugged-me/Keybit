@@ -3,7 +3,7 @@ import { renderAuth } from "../ui/auth.js";
 import { element, all, announce, clearFields, siteTile, icon, iconButton, copyText, copySecret, showReloadBanner, relativeTime, revealButton, passwordField } from "../ui/common.js";
 import { combineShares, recoveryPassphrase } from "../vault/shamir.js";
 import { portableHtml } from "../vault/portable.js";
-import { scopeLabel } from "../matching/url-matcher.js";
+import { scopeLabel, parseWebsite, loginScope } from "../matching/url-matcher.js";
 import { isWeak, passwordAge } from "../vault/health.js";
 import { MAX_BACKUP_BYTES } from "../crypto/encoding.js";
 import { totpCode } from "../vault/totp.js";
@@ -112,6 +112,26 @@ $("#back-to-unlock").addEventListener("click", () => { restoring = false; layout
 
 // Lists
 const badge = (text, kind = "") => element("span", { className: `badge ${kind}` }, text);
+function originCells(item) {
+  const cell = (className, text) => element("span", { className: `origin-cell ${className}` }, text || "—");
+  if (item.type === "login" && item.urls?.[0]) {
+    try {
+      const url = parseWebsite(item.urls[0]);
+      return element("span", { className: "origin-cells" },
+        cell("scheme", url.protocol.replace(":", "")),
+        cell("host", url.hostname),
+        cell("port", url.port || (url.protocol === "https:" ? "443" : "80")),
+        cell("folder", loginScope(url)));
+    } catch { /* Invalid legacy data still gets the row's generic cells below. */ }
+  }
+  const context = item.type === "passkey" ? item.rpId : item.type === "secret" ? item.project || "vault" : item.type === "card" || item.type === "identity" ? "local vault" : item.type === "note" ? "local vault" : item.scope;
+  return element("span", { className: "origin-cells generic" },
+    cell("scheme", item.type || "item"), cell("host", context), cell("port", "—"), cell("folder", item.project || "—"));
+}
+function boardHead() {
+  return element("div", { className: "board-head", "aria-hidden": "true" },
+    element("span"), element("span", {}, "Item"), element("span", {}, "Account"), element("span", {}, "Scheme"), element("span", {}, "Host"), element("span", {}, "Port"), element("span", {}, "Folder"), element("span", {}, "State"));
+}
 function row(item, onClick) {
   const flags = health.flags?.[item.id] ?? {};
   const note = item.type === "note";
@@ -125,14 +145,15 @@ function row(item, onClick) {
     card ? `${item.brand} ···· ${item.last4}` :
     identity ? [item.fullName, item.city, item.country].filter(Boolean).join(" · ") || "Identity" :
     secret ? `${({ api: "API token", database: "Database", ssh: "SSH key", license: "Licence key", recovery: "Recovery codes", other: "Secret" })[item.secretKind] ?? "Secret"}${item.project ? ` · ${item.project}` : ""}` :
-    `${item.username || "No username"} · ${item.scope}`;
+    `${item.username || "No username"}`;
   const button = element("div", { className: "item-row login-item", role: "button", tabindex: "0", "data-id": item.id, "aria-current": String(item.id === selectedId) },
     note ? element("span", { className: "tile tone-6", "aria-hidden": "true" }, icon("note")) :
     passkey ? element("span", { className: "tile tone-2", "aria-hidden": "true" }, icon("key")) :
     card ? element("span", { className: "tile tone-4", "aria-hidden": "true" }, icon("card")) :
     identity ? element("span", { className: "tile tone-5", "aria-hidden": "true" }, icon("id")) :
     secret ? element("span", { className: "tile tone-3", "aria-hidden": "true" }, icon("shield")) : siteTile(item.scope, "", item.urls?.[0]),
-    element("span", { className: "details" }, element("span", { className: "primary" }, item.favorite ? "★ " : "", item.name), element("span", { className: "secondary" }, secondary)),
+    element("span", { className: "details" }, element("span", { className: "primary" }, item.favorite ? icon("star") : null, item.name), element("span", { className: "secondary" }, secondary)),
+    originCells(item),
     element("span", { className: "row-badges" }, item.environment === "production" ? badge("Production", "production") : null,
       passkey ? badge("Passkey") : null, item.hasTotp ? badge("2FA", "totp") : null, flags.reused ? badge("Reused", "warn") : null, flags.weak ? badge("Weak", "weak") : null));
   if (!item.deletedAt) {
@@ -235,11 +256,11 @@ function renderList() {
   const open = item => () => void select(item.id);
   if (project && !query) {
     // Developer view: a project's logins grouped by environment, production first.
-    $("#items").replaceChildren(...ENV_ORDER.flatMap(environment => {
+    $("#items").replaceChildren(...(shown.length ? [boardHead()] : []), ...ENV_ORDER.flatMap(environment => {
       const group = shown.filter(item => (item.type === "note" ? "other" : item.environment) === environment);
       return group.length ? [element("h3", { className: `group-heading ${environment}` }, ENV_LABELS[environment]), ...group.map(item => row(item, open(item)))] : [];
     }));
-  } else $("#items").replaceChildren(...shown.map(item => row(item, open(item))));
+  } else $("#items").replaceChildren(...(shown.length ? [boardHead()] : []), ...shown.map(item => row(item, open(item))));
   if (shown.length) return;
   if (query) $("#items").append(emptyState("search", "Nothing matches", `No item matches “${query}” — try another name or address.`));
   else if (view === "logins") $("#items").append(gettingStarted());
@@ -324,7 +345,7 @@ async function refreshList() {
 }
 function renderProjects() {
   $("#projects-nav").hidden = !projects.length;
-  $("#project-items").replaceChildren(...projects.map(name => element("button", { type: "button", className: "nav-item", "data-view": `project:${name}`, "aria-current": String(view === `project:${name}`) },
+  $("#project-items").replaceChildren(...projects.map(name => element("button", { type: "button", className: "nav-item", title: name, "data-view": `project:${name}`, "aria-current": String(view === `project:${name}`) },
     icon("folder"), element("span", {}, name), element("span", { className: "count" }, String(items.filter(item => item.project === name).length || "")))));
   if (view.startsWith("project:") && !projects.includes(view.slice(8))) show("logins");
 }

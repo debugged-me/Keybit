@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../ui/theme.js"></script><title>KeyBit</title><link rel="icon" type="image/svg+xml" href="../../icons/keybit.svg">
-  <link rel="stylesheet" href="../ui/base.css"><link rel="stylesheet" href="../ui/tiles.css"><link rel="stylesheet" href="vault.css">
+  <link rel="stylesheet" href="../ui/base.css"><link rel="stylesheet" href="../ui/tiles.css"><link rel="stylesheet" href="vault.css"><link rel="stylesheet" href="timetable.css">
   <script src="vault.js" type="module"></script>
 </head>
 <body class="app">
@@ -29,26 +29,26 @@
       <div class="nav-scroll">
         <div class="nav-group">
           <p class="nav-heading">Vault</p>
-          <button class="nav-item" type="button" data-view="logins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>All logins</span><span id="count-logins" class="count"></span></button>
-      <button class="nav-item" type="button" data-view="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg><span>Favorites</span><span id="count-favorites" class="count"></span></button>
-      <button class="nav-item" type="button" data-view="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Secure notes</span><span id="count-notes" class="count"></span></button>
-      <button class="nav-item" type="button" data-view="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>Cards &amp; IDs</span><span id="count-cards" class="count"></span></button>
-      <button class="nav-item" type="button" data-view="secrets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9 12h6M12 9v6"/></svg><span>Developer secrets</span><span id="count-secrets" class="count"></span></button>
-      <button id="nav-passkeys" class="nav-item" type="button" data-view="passkeys" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg><span>Passkeys</span><span id="count-passkeys" class="count"></span></button>
-      <button class="nav-item" type="button" data-view="trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/><path d="M10 11v6M14 11v6"/></svg><span>Recently deleted</span><span id="count-trash" class="count"></span></button>
+          <button class="nav-item" type="button" title="All logins" data-view="logins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>All logins</span><span id="count-logins" class="count"></span></button>
+      <button class="nav-item" type="button" title="Favorites" data-view="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg><span>Favorites</span><span id="count-favorites" class="count"></span></button>
+      <button class="nav-item" type="button" title="Secure notes" data-view="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Secure notes</span><span id="count-notes" class="count"></span></button>
+      <button class="nav-item" type="button" title="Cards &amp; IDs" data-view="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>Cards &amp; IDs</span><span id="count-cards" class="count"></span></button>
+      <button class="nav-item" type="button" title="Developer secrets" data-view="secrets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9 12h6M12 9v6"/></svg><span>Developer secrets</span><span id="count-secrets" class="count"></span></button>
+      <button id="nav-passkeys" class="nav-item" type="button" title="Passkeys" data-view="passkeys" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg><span>Passkeys</span><span id="count-passkeys" class="count"></span></button>
+      <button class="nav-item" type="button" title="Recently deleted" data-view="trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/><path d="M10 11v6M14 11v6"/></svg><span>Recently deleted</span><span id="count-trash" class="count"></span></button>
         </div>
         <div id="projects-nav" class="nav-group" hidden><p class="nav-heading">Projects</p><div id="project-items"></div></div>
         <div class="nav-group">
           <p class="nav-heading">Tools</p>
-          <button class="nav-item" type="button" data-view="health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span>Security Center</span><span id="count-health" class="count warn" hidden></span></button>
-      <button class="nav-item" type="button" data-view="generator"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg><span>Generator</span></button>
-      <button class="nav-item" type="button" data-view="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg><span>Import</span></button>
-      <button class="nav-item" type="button" data-view="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span>Backup</span><span id="backup-dot" class="dot" title="No recent backup" hidden></span></button>
-      <button class="nav-item" type="button" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
-      <button id="nav-sites" class="nav-item" type="button" data-view="sites" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Site rules</span><span id="count-sites" class="count"></span></button>
+          <button class="nav-item" type="button" title="Security Center" data-view="health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span>Security Center</span><span id="count-health" class="count warn" hidden></span></button>
+      <button class="nav-item" type="button" title="Generator" data-view="generator"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg><span>Generator</span></button>
+      <button class="nav-item" type="button" title="Import" data-view="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg><span>Import</span></button>
+      <button class="nav-item" type="button" title="Backup" data-view="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span>Backup</span><span id="backup-dot" class="dot" title="No recent backup" hidden></span></button>
+      <button class="nav-item" type="button" title="Settings" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+      <button id="nav-sites" class="nav-item" type="button" title="Site rules" data-view="sites" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Site rules</span><span id="count-sites" class="count"></span></button>
         </div>
       </div>
-      <button id="sidebar-health" class="sidebar-health" type="button" hidden>
+      <button id="sidebar-health" class="sidebar-health" type="button" title="Vault health" aria-label="Open Security Center" hidden>
         <span class="health-ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="ring-track" cx="20" cy="20" r="15.5"/><circle id="health-arc" class="ring-arc" cx="20" cy="20" r="15.5"/></svg><span id="health-score" class="health-score"></span></span>
         <span class="health-lines"><span class="health-caption">Vault health</span><span id="health-detail"></span></span>
       </button>
@@ -150,7 +150,7 @@
       </section>
 
       <section id="view-backup" class="view narrow" hidden>
-        <div class="view-header"><h2>Backup</h2><button id="back-to-unlock" class="text-button" type="button" hidden>← Back to unlock</button></div>
+        <div class="view-header"><h2>Backup</h2><button id="back-to-unlock" class="text-button" type="button" hidden>Back to unlock</button></div>
         <div class="card">
           <h3>Export</h3>
           <p class="muted">An encrypted copy of your vault. Restoring it needs the master password it was made with.</p>
@@ -224,7 +224,7 @@
           <div class="setting setting-action"><span class="switch-title">Theme</span>
             <div class="segmented" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-theme-choice="system">System</button><button type="button" role="radio" data-theme-choice="light">Light</button><button type="button" role="radio" data-theme-choice="dark">Dark</button></div></div>
           <div class="setting setting-action"><span class="switch-title">Accent</span>
-            <div class="segmented" role="radiogroup" aria-label="Accent color"><button type="button" role="radio" data-accent-choice="blue">Blue</button><button type="button" role="radio" data-accent-choice="neutral">Ink</button><button type="button" role="radio" data-accent-choice="gold">Gold</button></div></div>
+            <div class="segmented" role="radiogroup" aria-label="Accent color"><button type="button" role="radio" data-accent-choice="blue">Slate</button><button type="button" role="radio" data-accent-choice="neutral">Ink</button><button type="button" role="radio" data-accent-choice="gold">Eucalyptus</button></div></div>
           <div class="setting setting-action"><span class="switch-title">Text size</span>
             <div class="segmented" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-text-size="compact">Compact</button><button type="button" role="radio" data-text-size="default">Default</button><button type="button" role="radio" data-text-size="large">Large</button></div></div>
           <div class="setting setting-action"><span><span class="switch-title">Density</span><span class="switch-hint muted">Compact fits more rows on screen.</span></span>

@@ -83,14 +83,14 @@ async function renderLists() {
       const chips = element("div", { className: "env-switch", role: "group", "aria-label": `Project ${item.project} environments` },
         envs.map(env => {
           const chip = element("button", { type: "button", className: `chip env-chip${env === "production" ? " production" : ""}`, "data-env": env,
-            "aria-pressed": String(env === current), title: envMaps[item.project][env] }, env === "production" ? `⚠ ${env}` : env);
+            "aria-pressed": String(env === current), title: envMaps[item.project][env] }, env);
           chip.addEventListener("click", async () => {
             chip.disabled = true;
             try {
               // Production asks first when the setting is on: press once to arm, again to open.
               if (env === "production" && env !== current && client.state.settings?.confirmProduction !== false && chip.dataset.confirm !== "1") {
                 chip.dataset.confirm = "1"; chip.textContent = `Open ${env}?`; chip.classList.add("confirming");
-                setTimeout(() => { delete chip.dataset.confirm; chip.classList.remove("confirming"); chip.textContent = `⚠ ${env}`; }, 4000);
+                setTimeout(() => { delete chip.dataset.confirm; chip.classList.remove("confirming"); chip.textContent = env; }, 4000);
                 return;
               }
               const result = await client.request("SWITCH_ENV", { id: item.id, environment: env, tabId: page.tabId });

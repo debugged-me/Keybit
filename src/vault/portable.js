@@ -11,35 +11,35 @@ const PAGE_START = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KeyBit portable vault</title>
 <style>
-  :root { color-scheme: light dark; --accent: #0038a8; --surface: #fff; --text: #0a0a0a; --muted: #5a5a58; --border: #d1d8e6; --ink: #0a0a0a; --warn-bg: #ffe8a3; --warn-text: #6b4e00; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #0096ff; --surface: #161616; --text: #ffffff; --muted: rgb(255 255 255 / 62%); --border: rgb(255 255 255 / 18%); --warn-bg: rgb(255 207 74 / 13%); --warn-text: #ffd97a; } }
+  :root { color-scheme: light dark; --bg: #c6e7d8; --accent: #29443f; --accent-text: #eef8f2; --surface: #fbfcfa; --text: #17211e; --muted: #5d6f68; --border: #a8c1b5; --border-strong: #17211e; --warn-bg: #f0d9ad; --warn-text: #5a421e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17211e; --accent: #c6e7d8; --accent-text: #17211e; --surface: #29443f; --text: #edf5f0; --muted: #a8bbb1; --border: #536f64; --border-strong: #b8cec2; --warn-bg: rgb(234 200 137 / 16%); --warn-text: #eac889; } }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; font: 400 15px/1.5 "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0a0a0a; color: var(--text); display: grid; place-items: center; padding: 24px; }
-  .card { width: min(560px, 100%); padding: 32px 30px; border-radius: 0; border: 1px solid var(--ink); background: var(--surface); box-shadow: 8px 8px 0 0 var(--accent); }
+  body { margin: 0; min-height: 100vh; font: 400 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); display: grid; place-items: center; padding: 24px; }
+  .card { width: min(560px, 100%); padding: 32px 30px; border-radius: 0; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: 0 2px 4px rgb(23 22 20 / .18), 0 10px 26px rgb(23 22 20 / .18); }
   .gate { text-align: center; }
   h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -.025em; }
   .sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
   label { display: block; margin: 14px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; }
-  input[type=password] { width: 100%; padding: 10px 12px; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); color: var(--text); font: inherit; }
-  input[type=password]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px #e8f1ff; }
-  button.primary { width: 100%; margin-top: 14px; padding: 12px; border: 1px solid var(--accent); border-radius: 0; background: var(--accent); color: #fff; font: 700 14px/1 inherit; cursor: pointer; }
+  input[type=password] { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 0; background: var(--surface); color: var(--text); font: inherit; }
+  input[type=password]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgb(145 207 186 / .35); }
+  button.primary { width: 100%; margin-top: 14px; padding: 12px; border: 1px solid var(--accent); border-radius: 0; background: var(--accent); color: var(--accent-text); font: 700 14px/1 inherit; cursor: pointer; }
   button.primary:hover { filter: brightness(.92); }
   .msg { min-height: 18px; margin: 10px 0 0; color: #bd211c; font-size: 12.5px; }
-  .warn { margin: 14px 0 0; padding: 9px 12px; border-left: 4px solid var(--warn-text); border-radius: 0; background: var(--warn-bg); color: var(--warn-text); font-size: 12px; text-align: left; }
+  .warn { margin: 14px 0 0; padding: 9px 12px; border: 1px solid var(--warn-text); border-radius: 2px; background: var(--warn-bg); color: var(--warn-text); font-size: 12px; text-align: left; }
   #vault { width: min(720px, 100%); }
   #vault > header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
-  #vault h1 { font-size: 19px; color: #fff; }
-  #count { color: rgb(255 255 255 / 62%); font-size: 12.5px; }
-  .item { margin: 0 0 10px; padding: 14px 16px; border-radius: 0; border: 1px solid var(--ink); background: var(--surface); box-shadow: 4px 4px 0 0 rgb(0 0 0 / .85); }
+  #vault h1 { font-size: 19px; color: var(--text); }
+  #count { color: var(--muted); font-size: 12.5px; }
+  .item { margin: 0 0 10px; padding: 14px 16px; border-radius: 0; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: 0 1px 2px rgb(23 22 20 / .16), 0 4px 12px rgb(23 22 20 / .10); }
   .item h3 { margin: 0; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .tag { padding: 2px 7px 1px; border-radius: 0; background: var(--warn-bg); color: var(--warn-text); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+  .tag { padding: 2px 7px 1px; border-radius: 0; background: var(--warn-bg); color: var(--warn-text); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
   .row { display: flex; gap: 10px; margin-top: 6px; font-size: 13px; }
-  .row .k { width: 84px; flex-shrink: 0; color: var(--muted); font-size: 11.5px; padding-top: 1px; text-transform: uppercase; letter-spacing: .4px; }
+  .row .k { width: 84px; flex-shrink: 0; color: var(--muted); font-size: 12px; padding-top: 1px; text-transform: uppercase; letter-spacing: .4px; }
   .row .v { flex: 1; word-break: break-word; }
   .row .v code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .row .v button { margin-left: 8px; border: 0; background: none; color: var(--accent); font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 0; }
+  .row .v button { margin-left: 8px; border: 0; background: none; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; padding: 0; }
   .notes { white-space: pre-wrap; }
-  .foot { margin-top: 20px; color: rgb(255 255 255 / 55%); font-size: 11px; text-align: center; }
+  .foot { margin-top: 20px; color: var(--muted); font-size: 11px; text-align: center; }
 </style>
 </head>
 <body>

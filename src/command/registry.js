@@ -41,7 +41,7 @@ export function buildCommands({ vault, session, ctx, query = "", rule = {} }) {
       const current = currentEnvironment(map, ctx.url);
       for (const env of envs) {
         if (env === current) continue;
-        push({ id: "switch", project, env, icon: "globe", label: `${env === "production" ? "⚠ " : ""}Switch ${project} to ${env}`,
+        push({ id: "switch", project, env, icon: "globe", label: `Switch ${project} to ${env}`,
           hint: map[env], keywords: `${project} ${env} environment`, production: env === "production" });
       }
     }
