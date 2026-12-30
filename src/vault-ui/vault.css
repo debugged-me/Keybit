@@ -58,7 +58,7 @@ body.app { display: flex; flex-direction: column; height: 100vh; overflow: hidde
 .nav-item .count:empty { display: none; }
 .nav-item[aria-current="page"] .count { background: rgb(0 0 0 / 0); color: inherit; }
 .nav-item .count.warn { background: var(--warn-bg); color: var(--warn-text); }
-.nav-item .dot { width: 7px; height: 7px; margin-left: auto; border-radius: 0; background: #74c6a5; }
+.nav-item .dot { width: 7px; height: 7px; margin-left: auto; border-radius: 0; background: var(--green); }
 .nav-heading { color: rgb(255 255 255 / 45%) !important; }
 
 .content { flex: 1; min-width: 0; overflow-y: auto;

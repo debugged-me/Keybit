@@ -98,7 +98,8 @@ function show(name, remember = true) {
   for (const candidate of VIEWS.filter(name => !LIST_VIEWS.includes(name) || name === "logins")) $(`#view-${candidate}`).hidden = candidate !== section;
   for (const nav of all(".nav-item")) nav.setAttribute("aria-current", nav.dataset.view === view ? "page" : "false");
   if (remember) history.replaceState(null, "", `#${encodeURIComponent(view)}`);
-  if (isList(view)) { clearDetail(); renderList(); }
+  if (!isList(view)) $("#crumb").textContent = { health: "Security Center", generator: "Generator", import: "Import", backup: "Backup", settings: "Settings", sites: "Site rules" }[view] ?? "Vault";
+  if (isList(view)) { clearDetail(); renderList(); $(".list-pane")?.scrollTo({ left: 0, top: 0 }); }
   if (view === "generator") void renderGenerator();
   if (view === "backup") { renderBackupInfo(); void renderAutoBackup(); }
   if (view === "settings") void renderSettings();
@@ -112,21 +113,35 @@ $("#back-to-unlock").addEventListener("click", () => { restoring = false; layout
 
 // Lists
 const badge = (text, kind = "") => element("span", { className: `badge ${kind}` }, text);
-function originCells(item) {
-  const cell = (className, text) => element("span", { className: `origin-cell ${className}` }, text || "—");
+function originParts(item) {
   if (item.type === "login" && item.urls?.[0]) {
     try {
       const url = parseWebsite(item.urls[0]);
-      return element("span", { className: "origin-cells" },
-        cell("scheme", url.protocol.replace(":", "")),
-        cell("host", url.hostname),
-        cell("port", url.port || (url.protocol === "https:" ? "443" : "80")),
-        cell("folder", loginScope(url)));
+      return { generic: false, parts: [
+        ["scheme", url.protocol.replace(":", "")],
+        ["host", url.hostname],
+        ["port", url.port || (url.protocol === "https:" ? "443" : "80")],
+        ["folder", loginScope(url)]
+      ] };
     } catch { /* Invalid legacy data still gets the row's generic cells below. */ }
   }
   const context = item.type === "passkey" ? item.rpId : item.type === "secret" ? item.project || "vault" : item.type === "card" || item.type === "identity" ? "local vault" : item.type === "note" ? "local vault" : item.scope;
-  return element("span", { className: "origin-cells generic" },
-    cell("scheme", item.type || "item"), cell("host", context), cell("port", "—"), cell("folder", item.project || "—"));
+  return { generic: true, parts: [
+    ["scheme", item.type || "item"], ["host", context], ["port", "—"], ["folder", item.project || "—"]
+  ] };
+}
+function originCells(item) {
+  const cell = (className, text) => element("span", { className: `origin-cell ${className}` }, text || "—");
+  const { generic, parts } = originParts(item);
+  return element("span", { className: `origin-cells${generic ? " generic" : ""}` },
+    cell("scheme", parts[0][1]), cell("host", parts[1][1]), cell("port", parts[2][1]), cell("folder", parts[3][1]));
+}
+function originMeasure(item) {
+  const { parts } = originParts(item);
+  return element("div", { className: "origin-measure", "aria-label": "Exact origin" },
+    element("span", { className: "measure-label" }, "Exact origin / selected item"),
+    element("span", { className: "measure-segments" }, ...parts.map(([label, value]) =>
+      element("span", { className: "measure-segment" }, element("small", {}, label), value || "—"))));
 }
 function boardHead() {
   return element("div", { className: "board-head", "aria-hidden": "true" },
@@ -154,7 +169,7 @@ function row(item, onClick) {
     secret ? element("span", { className: "tile tone-3", "aria-hidden": "true" }, icon("shield")) : siteTile(item.scope, "", item.urls?.[0]),
     element("span", { className: "details" }, element("span", { className: "primary" }, item.favorite ? icon("star") : null, item.name), element("span", { className: "secondary" }, secondary)),
     originCells(item),
-    element("span", { className: "row-badges" }, item.environment === "production" ? badge("Production", "production") : null,
+    element("span", { className: "row-badges" }, item.environment === "production" ? badge("Prod", "production") : null,
       passkey ? badge("Passkey") : null, item.hasTotp ? badge("2FA", "totp") : null, flags.reused ? badge("Reused", "warn") : null, flags.weak ? badge("Weak", "weak") : null));
   if (!item.deletedAt) {
     const action = (iconName, title, run) => { const control = iconButton(iconName, title); control.addEventListener("click", event => { event.stopPropagation(); run(); }); return control; };
@@ -235,6 +250,30 @@ function emptyState(iconName, title, hint, actionLabel = null, run = null) {
   }
   return node;
 }
+function setHeroMeasure(item) {
+  const parts = item ? originParts(item).parts : [["scheme", "https"], ["host", "exact host"], ["port", "443"], ["folder", "/"]];
+  const values = Object.fromEntries(parts);
+  $("#hero-measure-scheme").textContent = values.scheme || "—";
+  $("#hero-measure-host").textContent = values.host || "—";
+  $("#hero-measure-port").textContent = values.port || "—";
+  $("#hero-measure-folder").textContent = values.folder || "—";
+}
+function renderHero(shown, query, project) {
+  const flagged = shown.filter(item => health.flags?.[item.id]?.reused || health.flags?.[item.id]?.weak).length;
+  $("#hero-review").textContent = flagged ? `${flagged} review` : "No review";
+  $("#hero-count").textContent = `${shown.length} ${shown.length === 1 ? "item" : "items"}`;
+  $("#hero-review").classList.toggle("red", flagged > 0);
+  $("#hero-review-copy").textContent = flagged ? `${flagged} ${flagged === 1 ? "credential needs" : "credentials need"} review.` : "Exact-origin trust is measured before anything fills.";
+  $("#hero-context-copy").textContent = query ? `Results across the whole encrypted vault for “${query}”.` :
+    project ? `Project ${project}: environment, folder, state, and exact origin stay visible together.` :
+    view === "favorites" ? "Pinned items stay dense, measurable, and explicit." :
+    view === "notes" ? "Secure notes remain local, encrypted, and easy to scan." :
+    view === "cards" ? "Cards and identities stay visible by type, state, and exact local context." :
+    view === "secrets" ? "Developer secrets stay grouped by project and exact use context." :
+    view === "trash" ? "Deleted items remain recoverable for thirty days." :
+    "Scheme, host, port, folder, state, and explicit action stay visible together.";
+  setHeroMeasure(shown[0]);
+}
 function renderList() {
   if (!isList(view)) return;
   const query = $("#search").value;
@@ -243,6 +282,7 @@ function renderList() {
   if ($("#env-dialog").open) renderEnvEditor(project);
   const titles = { logins: "All logins", favorites: "Favorites", notes: "Secure notes", passkeys: "Passkeys", cards: "Cards & IDs", secrets: "Developer secrets", trash: "Recently deleted" };
   $("#list-title").textContent = query ? `Results for “${query}”` : project ?? titles[view];
+  $("#crumb").textContent = $("#list-title").textContent;
   $("#add-label").textContent = view === "notes" ? "Add note" : view === "cards" ? "Add card" : view === "secrets" ? "Add secret" : "Add login";
   // Passkeys are created by websites, not by hand; there is nothing to add in that view.
   // The cards view adds either type, so it gets a second button.
@@ -253,6 +293,7 @@ function renderList() {
   $("#empty-trash").hidden = view !== "trash" || !trash.length;
   // A search looks everywhere, not only in the current section.
   const shown = query ? sorted(items) : view === "trash" ? trash : sorted(items.filter(inView));
+  renderHero(shown, query, project);
   const open = item => () => void select(item.id);
   if (project && !query) {
     // Developer view: a project's logins grouped by environment, production first.
@@ -318,6 +359,7 @@ async function refreshList() {
     $("#health-list").replaceChildren(...flagged.map(item => row(item, () => { show("logins"); void select(item.id); })));
     if (!flagged.length) $("#health-list").append(element("p", { className: "empty" }, "Nothing needs review. Nice."));
     if (report) {
+      $(".security-score")?.classList.toggle("warn", flagged.length > 0);
       $("#health-score-big").textContent = `${report.score}%`;
       $("#health-factors").replaceChildren(...(report.factors.length ? report.factors : [{ label: "everything looks good", count: 0, delta: 0 }])
         .map(factor => element("li", { className: factor.delta >= 0 ? "good" : "bad" },
@@ -412,6 +454,7 @@ function clearDetail() {
   $("#detail-view").replaceChildren();
   $("#detail").hidden = true;
   for (const node of all(".item-row[aria-current='true']")) node.setAttribute("aria-current", "false");
+  setHeroMeasure(items.filter(inView)[0] ?? items[0]);
 }
 async function select(id) {
   const session = client.state.session;
@@ -421,6 +464,7 @@ async function select(id) {
     const response = await client.request("ITEM", { id });
     if (!client.is(session) || selectedId !== id) return;
     detail = { item: response.item, revision: response.state.revision };
+    setHeroMeasure(response.item);
     renderDetail();
   } catch (error) { announce(error.message, true); clearDetail(); await client.refresh(); }
 }
@@ -577,7 +621,7 @@ function renderDetail() {
       secret ? element("span", { className: "tile tone-3", "aria-hidden": "true" }, icon("shield")) : siteTile(scope, "", item.urls?.[0]),
       element("h3", {}, item.name, element("span", { className: "site" }, note ? "Secure note" : passkey ? `Passkey · ${item.rpId}` : card ? `${item.brand} ···· ${item.last4}` : identity ? "Identity" : secret ? "Developer secret" : scope,
         !note && item.environment !== "other" ? badge(item.environment, item.environment === "production" ? "production" : "") : null)), star, back),
-    ...warnings, ...fields, history,
+    originMeasure(item), ...warnings, ...fields, history,
     element("div", { className: "detail-actions" }, ...actions, element("span", { className: "meta" }, meta))
   ].filter(Boolean));
   $("#detail").hidden = false;
@@ -1277,7 +1321,7 @@ for (const [attr, key] of [["accent-choice", "accent"], ["text-size", "textSize"
 function renderUiPrefs() {
   const prefs = globalThis.keybitUi?.get() ?? {};
   for (const [attr, key] of [["accent-choice", "accent"], ["text-size", "textSize"], ["density", "density"]])
-    for (const button of all(`[data-${attr}]`)) button.setAttribute("aria-checked", String(button.dataset[attr.replace(/-./g, s => s[1].toUpperCase())] === (prefs[key] ?? { accent: "blue", textSize: "default", density: "comfortable" }[key])));
+    for (const button of all(`[data-${attr}]`)) button.setAttribute("aria-checked", String(button.dataset[attr.replace(/-./g, s => s[1].toUpperCase())] === (prefs[key] ?? { accent: "red", textSize: "default", density: "comfortable" }[key])));
 }
 async function renderSettings() {
   renderTheme();

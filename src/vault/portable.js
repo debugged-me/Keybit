@@ -11,20 +11,20 @@ const PAGE_START = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KeyBit portable vault</title>
 <style>
-  :root { color-scheme: light dark; --bg: #c6e7d8; --accent: #29443f; --accent-text: #eef8f2; --surface: #fbfcfa; --text: #17211e; --muted: #5d6f68; --border: #a8c1b5; --border-strong: #17211e; --warn-bg: #f0d9ad; --warn-text: #5a421e; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #17211e; --accent: #c6e7d8; --accent-text: #17211e; --surface: #29443f; --text: #edf5f0; --muted: #a8bbb1; --border: #536f64; --border-strong: #b8cec2; --warn-bg: rgb(234 200 137 / 16%); --warn-text: #eac889; } }
+  :root { color-scheme: light dark; --bg: #efeeea; --accent: #c93d27; --accent-text: #ffffff; --surface: #fffefa; --text: #171817; --muted: #62665f; --border: #b8b8b0; --border-strong: #171817; --warn-bg: #f4ddd7; --warn-text: #8f2d1f; --danger: #c93d27; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111413; --accent: #ef6a4e; --accent-text: #171817; --surface: #202522; --text: #eef0ea; --muted: #a3aaa2; --border: #49524d; --border-strong: #c7ccc4; --warn-bg: rgb(217 71 43 / .18); --warn-text: #f19a86; --danger: #f06c57; } }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; font: 400 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); display: grid; place-items: center; padding: 24px; }
-  .card { width: min(560px, 100%); padding: 32px 30px; border-radius: 0; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: 0 2px 4px rgb(23 22 20 / .18), 0 10px 26px rgb(23 22 20 / .18); }
+  .card { width: min(560px, 100%); padding: 32px 30px; border-radius: 2px; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: 0 2px 4px rgb(23 24 23 / .18), 0 10px 26px rgb(23 24 23 / .18); }
   .gate { text-align: center; }
   h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -.025em; }
   .sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
   label { display: block; margin: 14px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; }
   input[type=password] { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 0; background: var(--surface); color: var(--text); font: inherit; }
-  input[type=password]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgb(145 207 186 / .35); }
+  input[type=password]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgb(217 71 43 / .18); }
   button.primary { width: 100%; margin-top: 14px; padding: 12px; border: 1px solid var(--accent); border-radius: 0; background: var(--accent); color: var(--accent-text); font: 700 14px/1 inherit; cursor: pointer; }
   button.primary:hover { filter: brightness(.92); }
-  .msg { min-height: 18px; margin: 10px 0 0; color: #bd211c; font-size: 12.5px; }
+  .msg { min-height: 18px; margin: 10px 0 0; color: var(--danger); font-size: 12.5px; }
   .warn { margin: 14px 0 0; padding: 9px 12px; border: 1px solid var(--warn-text); border-radius: 2px; background: var(--warn-bg); color: var(--warn-text); font-size: 12px; text-align: left; }
   #vault { width: min(720px, 100%); }
   #vault > header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }

@@ -1,20 +1,26 @@
-/* Barlow Condensed headings, Barlow Semi Condensed dense UI, Barlow body and B612 Mono data.
-   Bundled under the SIL OFL (src/fonts/OFL.txt); the dropdown frames are self-contained. */
+/* Self-contained inline base: IBM Plex faces and instrument-light tokens. */
 :root {
   color-scheme: light dark;
-  --text: #0a0a0a; --muted: #5a5a58; --border: #d1d8e6; --hover: #e3ecfa; --surface: #fff;
-  --accent: #2c5f55; --accent-text: #fff; --accent-soft: #d7e9e0; --focus: #74c6a5;
-  --warn-bg: #f0d9ad; --warn-text: #5a421e;
-  font: 13px/1.4 "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); background: var(--surface);
-  --font-display: "Barlow Condensed", "Barlow Semi Condensed", Arial, sans-serif;
-  --font-ui: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #eef1f1; --surface: #fbfcfc; --subtle: #e6eaea; --hover: #dfe5e4; --border: #b8c1be; --border-strong: #16191d;
+  --text: #16191d; --muted: #5f6a70; --accent: #cf3f25; --accent-hover: #b93822; --accent-text: #ffffff; --accent-soft: #f6e3de;
+  --danger: #cf3f25; --danger-soft: #f8e4de; --warn-bg: #f6e3de; --warn-text: #8f2d1f; --focus: #cf3f25;
+  --shadow-lg: 0 2px 6px rgb(22 25 29 / .16), 0 18px 44px rgb(22 25 29 / .18);
+  --r-md: 2px; --r-lg: 2px; --r-xl: 2px;
+  font: 13px/1.45 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); background: var(--surface);
+  --font-display: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --text: #ffffff; --muted: rgb(255 255 255 / 62%); --border: rgb(255 255 255 / 16%); --hover: #232a35; --surface: #161616;
-    --accent: #c6e7d8; --accent-text: #0a0a0a; --accent-soft: rgb(145 207 186 / 20%); --focus: #74c6a5;
-    --warn-bg: rgb(234 200 137 / 13%); --warn-text: #eac889; } }
-:root[data-theme="dark"] { --text: #ffffff; --muted: rgb(255 255 255 / 62%); --border: rgb(255 255 255 / 16%); --hover: #232a35; --surface: #161616;
-    --accent: #c6e7d8; --accent-text: #0a0a0a; --accent-soft: rgb(145 207 186 / 20%); --focus: #74c6a5;
-    --warn-bg: rgb(234 200 137 / 13%); --warn-text: #eac889; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111517; --surface: #1b2226; --subtle: #151b1e; --hover: #242d32; --border: #46525a; --border-strong: #c4ccce;
+  --text: #eef2f2; --muted: #a5b0b5; --accent: #ef6a4e; --accent-hover: #f2836b; --accent-text: #16191d; --accent-soft: rgb(217 71 43 / .24);
+  --danger: #f06c57; --danger-soft: rgb(185 55 36 / .24); --warn-bg: rgb(217 71 43 / .18); --warn-text: #f19a86; --focus: #ef6a4e;
+} }
+:root[data-theme="dark"] {
+  --bg: #111517; --surface: #1b2226; --subtle: #151b1e; --hover: #242d32; --border: #46525a; --border-strong: #c4ccce;
+  --text: #eef2f2; --muted: #a5b0b5; --accent: #ef6a4e; --accent-hover: #f2836b; --accent-text: #16191d; --accent-soft: rgb(217 71 43 / .24);
+  --danger: #f06c57; --danger-soft: rgb(185 55 36 / .24); --warn-bg: rgb(217 71 43 / .18); --warn-text: #f19a86; --focus: #ef6a4e;
+}
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -23,7 +29,7 @@ body { margin: 0; height: 100vh; display: flex; flex-direction: column; border: 
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 
-/* The header strip echoes about.bettergov.ph's fixed ink header in both themes. */
+/* Structural inline-panel chrome; the instrument-light layer owns the final theme-sensitive color. */
 header { display: flex; align-items: center; gap: 7px; padding: 9px 8px 9px 12px; border-bottom: 2px solid var(--accent); flex-shrink: 0; background: #0a0a0a; color: #fff; }
 header img { border-radius: 0; }
 header strong { font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em; }
@@ -80,21 +86,5 @@ footer { display: flex; flex-shrink: 0; align-items: center; justify-content: sp
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Styled hover tooltip (common.js parks [title] into this popover, above any dialog). */
-.tip { position: fixed; inset: auto; z-index: 2147483647; max-width: 260px; padding: 4px 9px; border: none; border-radius: 0; background: #0a0a0a; color: #fff; font: 600 12px/1.4 "Barlow", Arial, sans-serif; box-shadow: 0 1px 2px rgb(23 22 20 / .20), 0 6px 16px rgb(23 22 20 / .22); pointer-events: none; margin: 0; }
+.tip { position: fixed; inset: auto; z-index: 2147483647; max-width: 260px; padding: 4px 9px; border: none; border-radius: 0; background: #0a0a0a; color: #fff; font: 600 12px/1.4 "IBM Plex Sans", Arial, sans-serif; box-shadow: 0 1px 2px rgb(23 22 20 / .20), 0 6px 16px rgb(23 22 20 / .22); pointer-events: none; margin: 0; }
 .tip::backdrop { display: none; }
-
-/* Accent presets (mirrors ui/base.css; theme.js sets data-accent). */
-:root[data-accent="neutral"] {
-  --accent: #0a0a0a; --accent-hover: #2a2a28; --accent-text: #ffffff; --accent-soft: #e9e9e7;
-}
-@media (prefers-color-scheme: dark) { :root[data-accent="neutral"]:not([data-theme="light"]) {
-  --accent: #ffffff; --accent-hover: #d8d8d8; --accent-text: #0a0a0a; --accent-soft: rgb(255 255 255 / 16%); } }
-:root[data-theme="dark"][data-accent="neutral"] {
-  --accent: #ffffff; --accent-hover: #d8d8d8; --accent-text: #0a0a0a; --accent-soft: rgb(255 255 255 / 16%); }
-:root[data-accent="gold"] {
-  --accent: #2f8a68; --accent-hover: #3f8f70; --accent-text: #0a0a0a; --accent-soft: #d7e9e0;
-}
-@media (prefers-color-scheme: dark) { :root[data-accent="gold"]:not([data-theme="light"]) {
-  --accent: #74c6a5; --accent-hover: #a9d9c3; --accent-text: #0a0a0a; --accent-soft: rgb(145 207 186 / 16%); } }
-:root[data-theme="dark"][data-accent="gold"] {
-  --accent: #74c6a5; --accent-hover: #a9d9c3; --accent-text: #0a0a0a; --accent-soft: rgb(145 207 186 / 16%); }

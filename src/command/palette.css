@@ -1,47 +1,31 @@
-/* Self-contained overlay: Pocket timetable tokens and bundled faces shared with ui/base.css (SIL OFL). */
+/* Self-contained overlay: IBM Plex faces and instrument-light tokens. */
 :root {
   color-scheme: light dark;
-  --bg: #f4f7fc; --surface: #ffffff; --subtle: #d7e9e0; --hover: #e3ecfa; --border: #d1d8e6; --border-strong: #0a0a0a;
-  --text: #0a0a0a; --muted: #5a5a58; --accent: #2c5f55; --accent-hover: #244e46; --accent-text: #ffffff; --accent-soft: #d7e9e0;
-  --danger: #bd211c; --danger-soft: #fbeae8; --warn-bg: #f0d9ad; --warn-text: #5a421e; --focus: #74c6a5;
-  --shadow-lg: 8px 8px 0 0 rgb(10 10 10 / 1);
-  --r-md: 0; --r-lg: 0; --r-xl: 0;
-  --font-ui: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #eef1f1; --surface: #fbfcfc; --subtle: #e6eaea; --hover: #dfe5e4; --border: #b8c1be; --border-strong: #16191d;
+  --text: #16191d; --muted: #5f6a70; --accent: #cf3f25; --accent-hover: #b93822; --accent-text: #ffffff; --accent-soft: #f6e3de;
+  --danger: #cf3f25; --danger-soft: #f8e4de; --warn-bg: #f6e3de; --warn-text: #8f2d1f; --focus: #cf3f25;
+  --shadow-lg: 0 2px 6px rgb(22 25 29 / .16), 0 18px 44px rgb(22 25 29 / .18);
+  --r-md: 2px; --r-lg: 2px; --r-xl: 2px;
+  font: 13px/1.45 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); background: var(--surface);
+  --font-display: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a0a0a; --surface: #161616; --subtle: #1c2129; --hover: #232a35; --border: rgb(255 255 255 / 16%); --border-strong: rgb(255 255 255 / 55%);
-    --text: #ffffff; --muted: rgb(255 255 255 / 62%); --accent: #c6e7d8; --accent-hover: #a9d9c3; --accent-text: #0a0a0a; --accent-soft: rgb(145 207 186 / 20%);
-    --danger: #ff7061; --danger-soft: rgb(255 112 97 / 14%); --warn-bg: rgb(234 200 137 / 13%); --warn-text: #eac889; --focus: #74c6a5;
-    --shadow-lg: 8px 8px 0 0 rgb(0 0 0 / 1);
-  }
-}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111517; --surface: #1b2226; --subtle: #151b1e; --hover: #242d32; --border: #46525a; --border-strong: #c4ccce;
+  --text: #eef2f2; --muted: #a5b0b5; --accent: #ef6a4e; --accent-hover: #f2836b; --accent-text: #16191d; --accent-soft: rgb(217 71 43 / .24);
+  --danger: #f06c57; --danger-soft: rgb(185 55 36 / .24); --warn-bg: rgb(217 71 43 / .18); --warn-text: #f19a86; --focus: #ef6a4e;
+} }
 :root[data-theme="dark"] {
-    --bg: #0a0a0a; --surface: #161616; --subtle: #1c2129; --hover: #232a35; --border: rgb(255 255 255 / 16%); --border-strong: rgb(255 255 255 / 55%);
-    --text: #ffffff; --muted: rgb(255 255 255 / 62%); --accent: #c6e7d8; --accent-hover: #a9d9c3; --accent-text: #0a0a0a; --accent-soft: rgb(145 207 186 / 20%);
-    --danger: #ff7061; --danger-soft: rgb(255 112 97 / 14%); --warn-bg: rgb(234 200 137 / 13%); --warn-text: #eac889; --focus: #74c6a5;
-    --shadow-lg: 8px 8px 0 0 rgb(0 0 0 / 1);
+  --bg: #111517; --surface: #1b2226; --subtle: #151b1e; --hover: #242d32; --border: #46525a; --border-strong: #c4ccce;
+  --text: #eef2f2; --muted: #a5b0b5; --accent: #ef6a4e; --accent-hover: #f2836b; --accent-text: #16191d; --accent-soft: rgb(217 71 43 / .24);
+  --danger: #f06c57; --danger-soft: rgb(185 55 36 / .24); --warn-bg: rgb(217 71 43 / .18); --warn-text: #f19a86; --focus: #ef6a4e;
 }
-/* Accent presets (mirrors ui/base.css; theme.js sets data-accent). */
-:root[data-accent="neutral"] {
-  --accent: #0a0a0a; --accent-hover: #2a2a28; --accent-text: #ffffff; --accent-soft: #e9e9e7; --focus: #74c6a5;
-}
-@media (prefers-color-scheme: dark) { :root[data-accent="neutral"]:not([data-theme="light"]) {
-  --accent: #ffffff; --accent-hover: #d8d8d8; --accent-text: #0a0a0a; --accent-soft: rgb(255 255 255 / 16%); --focus: #74c6a5; } }
-:root[data-theme="dark"][data-accent="neutral"] {
-  --accent: #ffffff; --accent-hover: #d8d8d8; --accent-text: #0a0a0a; --accent-soft: rgb(255 255 255 / 16%); --focus: #74c6a5; }
-:root[data-accent="gold"] {
-  --accent: #5aa98b; --accent-hover: #3f8f70; --accent-text: #0a0a0a; --accent-soft: #d7e9e0; --focus: #74c6a5;
-}
-@media (prefers-color-scheme: dark) { :root[data-accent="gold"]:not([data-theme="light"]) {
-  --accent: #74c6a5; --accent-hover: #a9d9c3; --accent-text: #0a0a0a; --accent-soft: rgb(145 207 186 / 16%); --focus: #74c6a5; } }
-:root[data-theme="dark"][data-accent="gold"] {
-  --accent: #74c6a5; --accent-hover: #a9d9c3; --accent-text: #0a0a0a; --accent-soft: rgb(145 207 186 / 16%); --focus: #74c6a5; }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-body { font: 13px/1.45 "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: transparent; color: var(--text); }
+body { font: 13px/1.45 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: transparent; color: var(--text); }
 .backdrop { position: fixed; inset: 0; background: rgb(10 10 10 / .5); backdrop-filter: blur(3px); display: flex; align-items: flex-start; justify-content: center; padding-top: 14vh; }
 .palette { width: min(560px, 92vw); max-height: 420px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 0; box-shadow: var(--shadow-lg); overflow: hidden; animation: pop .12s ease-out; }
 @keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.99); } }

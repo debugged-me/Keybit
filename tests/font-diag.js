@@ -1,10 +1,9 @@
 (async () => {
   const measure = (font, text) => { const c = document.createElement('canvas').getContext('2d'); c.font = font; return Math.round(c.measureText(text).width * 100) / 100; };
   const families = [
-    { name: 'Barlow Condensed', font: '700 34px "Barlow Condensed"', sys: '700 34px -apple-system', text: 'All logins' },
-    { name: 'Barlow Semi Condensed', font: '600 34px "Barlow Semi Condensed"', sys: '600 34px -apple-system', text: 'Favorites — Secure notes' },
-    { name: 'Barlow', font: '600 20px "Barlow"', sys: '600 20px -apple-system', text: 'Security Center' },
-    { name: 'B612 Mono', font: '400 20px "B612 Mono"', sys: '400 20px ui-monospace', text: 'localhost:8080 /Keybit/' },
+    { name: 'IBM Plex Sans Condensed', font: '700 34px "IBM Plex Sans Condensed"', sys: '700 34px -apple-system', text: 'All logins' },
+    { name: 'IBM Plex Sans', font: '600 34px "IBM Plex Sans"', sys: '600 34px -apple-system', text: 'Favorites — Secure notes' },
+    { name: 'IBM Plex Mono', font: '400 20px "IBM Plex Mono"', sys: '400 20px ui-monospace', text: 'localhost:8080 /Keybit/' },
   ];
   const rows = [];
   let allPass = true;
@@ -23,6 +22,6 @@
   }
   document.querySelector('#rows').innerHTML = rows.join('');
   const v = document.querySelector('#verdict');
-  if (allPass) { v.className = 'verdict pass'; v.textContent = 'PASS — Barlow Condensed, Barlow Semi Condensed, Barlow and B612 Mono are all loading from the extension.'; }
+  if (allPass) { v.className = 'verdict pass'; v.textContent = 'PASS — IBM Plex Sans Condensed, IBM Plex Sans, and IBM Plex Mono are all loading from the extension.'; }
   else { v.className = 'verdict fail'; v.textContent = 'FAIL — one or more bundled fonts are not loading. Reload the extension at chrome://extensions (or helium://extensions), then hard-refresh this page.'; }
 })();

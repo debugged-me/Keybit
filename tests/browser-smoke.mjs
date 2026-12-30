@@ -32,6 +32,19 @@ try {
   })()`);
   await browser.trustedClick(vault.session, "#save");
   await browser.waitFor(vault.session, `!document.querySelector('#login-dialog').open && [...document.querySelectorAll('.item-row .primary')].some(n => n.textContent.includes('Browser smoke API'))`);
+  const accent = await browser.evaluate(vault.session, `(async () => {
+    const probe = document.querySelector('.primary-button');
+    const red = getComputedStyle(probe).backgroundColor;
+    await globalThis.keybitUi.set('accent', 'ink');
+    await new Promise(resolve => setTimeout(resolve, 180));
+    const ink = getComputedStyle(probe).backgroundColor;
+    await globalThis.keybitUi.set('accent', 'red');
+    await new Promise(resolve => setTimeout(resolve, 180));
+    const restored = getComputedStyle(probe).backgroundColor;
+    return { red, ink, restored };
+  })()`);
+  if (accent.red !== 'rgb(201, 61, 39)' || accent.ink !== 'rgb(23, 24, 23)' || accent.restored !== accent.red) throw new Error(`Accent preference did not apply and restore cleanly: ${JSON.stringify(accent)}`);
+
   const beforeVerification = await browser.evaluate(vault.session, `chrome.runtime.sendMessage({type:'STATUS'}).then(r => r.data.revision)`);
   await browser.trustedClick(vault.session, `[data-view="backup"]`);
   await browser.waitFor(vault.session, `!document.querySelector('#view-backup').hidden && document.querySelector('#verify-backup')`);
@@ -56,7 +69,7 @@ try {
   if (process.env.KEYBIT_SCREENSHOT) await browser.shot(vault.session, process.env.KEYBIT_SCREENSHOT);
 
   if (browser.errors.length) throw new Error(`Browser errors: ${JSON.stringify(browser.errors).slice(0, 2000)}`);
-  process.stdout.write("KeyBit browser smoke passed: create, secure defaults, side-panel registration, developer-secret save, and read-only backup verification.\n");
+  process.stdout.write("KeyBit browser smoke passed: create, secure defaults, side-panel registration, developer-secret save, accent preference, and read-only backup verification.\n");
 } finally {
   await browser.close();
 }

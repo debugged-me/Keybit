@@ -2,7 +2,7 @@
    scrolls, so the footer is never clipped and the popup never grows a second scrollbar. */
 body { width: 380px; max-height: 600px; display: flex; flex-direction: column; overflow: hidden; }
 .header, .footer { flex-shrink: 0; }
-/* The chrome strip echoes about.bettergov.ph's fixed ink header: black in both themes. */
+/* Structural popup chrome; the instrument-light layer owns the final theme-sensitive color. */
 .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px 9px 16px; border-bottom: 2px solid var(--accent); background: #0a0a0a; color: #fff; }
 .header .brand h1 { color: #fff; }
 .header .icon-button { color: rgb(255 255 255 / 66%); }
@@ -17,7 +17,7 @@ body { width: 380px; max-height: 600px; display: flex; flex-direction: column; o
 .status-pill { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; padding: 3px 9px 2px; border-radius: 0; background: rgb(255 255 255 / 10%); color: rgb(255 255 255 / 72%); font-family: var(--font-ui); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 0; background: rgb(255 255 255 / 35%); }
 .status-pill.unlocked { background: var(--accent); color: var(--accent-text); }
-.status-pill.unlocked::before { background: #74c6a5; box-shadow: none; }
+.status-pill.unlocked::before { background: var(--green); box-shadow: none; }
 #toggle-generator[aria-expanded="true"] { background: var(--accent); color: var(--accent-text); }
 main { flex: 1 1 auto; min-height: 0; padding: 10px 14px 14px; overflow-y: auto; }
 

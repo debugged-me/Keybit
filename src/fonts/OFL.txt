@@ -1,7 +1,4 @@
-Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter) — Inter and Inter Tight
-Copyright 2019 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
-Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) — Barlow, Barlow Semi Condensed and Barlow Condensed
-Copyright 2017 The B612 Project Authors (https://github.com/polarsys/b612) — B612 Mono
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" — IBM Plex Sans, IBM Plex Sans Condensed, and IBM Plex Mono
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 

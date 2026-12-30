@@ -1,5 +1,5 @@
 // Generates icons/icon{16,32,48,128}.png for KeyBit — no dependencies.
-// Draws the KeyBit mark: a sharp green-slate square, white key, eucalyptus corner chip.
+// Draws the KeyBit mark: a sharp deep-green square, white key, and pale mint corner chip.
 import { deflateSync } from "node:zlib";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -12,7 +12,7 @@ mkdirSync(outDir, { recursive: true });
 const S = 4; // supersample factor for anti-aliasing
 
 const SLATE = [41, 68, 63, 255]; // #29443F — green-slate
-const MINT = [198, 231, 216, 255]; // #C6E7D8 — pale eucalyptus
+const MINT = [198, 231, 216, 255]; // #C6E7D8 — pale mint brand chip
 const WHITE = [255, 255, 255, 255];
 
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
@@ -73,7 +73,7 @@ function render(size) {
   // key stem + teeth: the silhouette of the original SVG path, as a polygon
   poly([[59, 68], [69, 78], [69, 90], [81, 90], [81, 102], [98, 102], [98, 85], [76, 63]], WHITE);
   circle(51, 47, 8, SLATE);
-  // eucalyptus corner chip
+  // pale mint corner chip
   poly([[94, 24], [106, 24], [106, 36], [94, 36]], MINT);
 
   // downsample SxS blocks with alpha-weighted averaging

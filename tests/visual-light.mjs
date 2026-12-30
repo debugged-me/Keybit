@@ -55,9 +55,18 @@ try {
   await delay(450);
   await browser.shot(vault.session, join(out, "12-vault-light-settings.png"));
   // security center
-  await browser.evaluate(vault.session, `document.querySelector('[data-view="security"]')?.click() ?? true`);
+  await browser.evaluate(vault.session, `document.querySelector('[data-view="health"]')?.click() ?? true`);
   await delay(450);
   await browser.shot(vault.session, join(out, "13-vault-light-security.png"));
+  // changed-password prompt in light theme on the real demo form
+  const demoUrl = "http://localhost/Keybit/Keybit/store/templates/demo-login.html";
+  const demo = await browser.page(demoUrl);
+  await browser.waitFor(demo.session, `document.querySelector('#email') && document.querySelector('#password')`);
+  await browser.evaluate(demo.session, `document.querySelector('#email').dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); document.querySelector('#email').value = 'maria@northwind.test'; document.querySelector('#password').value = 'Maple-Signal-Orbit-4'; document.querySelector('button').click()`);
+  await browser.frameTarget("/src/inline/save.html#");
+  await delay(650);
+  await browser.shot(demo.session, join(out, "16-save-prompt.png"));
+  await browser.send("Target.closeTarget", { targetId: demo.targetId }).catch(() => {});
   // lock screen light
   const lock = await browser.page(`chrome-extension://${id}/src/vault-ui/vault.html`);
   await browser.evaluate(lock.session, `chrome.runtime.sendMessage({type:'LOCK'}).catch(()=>0) ?? true`);

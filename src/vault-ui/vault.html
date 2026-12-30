@@ -54,51 +54,98 @@
       </button>
     </nav>
 
-    <div id="header-actions" class="content-actions" hidden>
-      <div class="menu-anchor">
-        <button id="autolock" class="icon-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="autolock-menu" title="Auto-lock: Never" aria-label="Auto-lock: Never"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></button>
-        <div id="autolock-menu" class="menu" role="menu" aria-label="Lock after inactivity" hidden>
-          <p class="menu-title">Lock after inactivity</p>
-          <button type="button" role="menuitemradio" data-minutes="0">Never</button>
-          <button type="button" role="menuitemradio" data-minutes="1">1 minute</button>
-          <button type="button" role="menuitemradio" data-minutes="5">5 minutes</button>
-          <button type="button" role="menuitemradio" data-minutes="10">10 minutes</button>
-          <button type="button" role="menuitemradio" data-minutes="15">15 minutes</button>
-          <button type="button" role="menuitemradio" data-minutes="30">30 minutes</button>
-          <p class="menu-note">Browser exit locks unless “Stay unlocked across restarts” is enabled.</p>
-        </div>
-      </div>
-      <button id="lock" class="icon-button" type="button" title="Lock now" aria-label="Lock now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-    </div>
-
     <main class="content">
+      <header class="topline">
+        <div class="path"><span>Vault</span><span>/</span><b id="crumb">All logins</b></div>
+        <div class="spacer"></div>
+      <div id="header-actions" class="content-actions" hidden>
+        <div class="menu-anchor">
+          <button id="autolock" class="icon-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="autolock-menu" title="Auto-lock: Never" aria-label="Auto-lock: Never"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></button>
+          <div id="autolock-menu" class="menu" role="menu" aria-label="Lock after inactivity" hidden>
+            <p class="menu-title">Lock after inactivity</p>
+            <button type="button" role="menuitemradio" data-minutes="0">Never</button>
+            <button type="button" role="menuitemradio" data-minutes="1">1 minute</button>
+            <button type="button" role="menuitemradio" data-minutes="5">5 minutes</button>
+            <button type="button" role="menuitemradio" data-minutes="10">10 minutes</button>
+            <button type="button" role="menuitemradio" data-minutes="15">15 minutes</button>
+            <button type="button" role="menuitemradio" data-minutes="30">30 minutes</button>
+            <p class="menu-note">Browser exit locks unless “Stay unlocked across restarts” is enabled.</p>
+          </div>
+        </div>
+        <button id="lock" class="icon-button" type="button" title="Lock now" aria-label="Lock now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+      </div>
+      </header>
       <section id="view-logins" class="view logins-view">
-        <div class="list-pane">
-          <div class="view-header"><h2 id="list-title">All logins</h2>
-            <div class="view-tools">
-              <button id="empty-trash" class="text-button danger" type="button" hidden>Empty trash</button>
-              <button id="env-edit" class="secondary-button" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Environments</span></button>
-              <div id="sort-anchor" class="menu-anchor">
-                <button id="sort" class="secondary-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sort-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M7 17l-2.5-2.5M7 17l2.5-2.5M17 20V7M17 7l-2.5 2.5M17 7l2.5 2.5"/></svg><span id="sort-label">Name</span></button>
-                <div id="sort-menu" class="menu" role="menu" aria-label="Sort by" hidden>
-                  <p class="menu-title">Sort by</p>
-                  <button type="button" role="menuitemradio" data-sort="name">Name</button>
-                  <button type="button" role="menuitemradio" data-sort="site">Website</button>
-                  <button type="button" role="menuitemradio" data-sort="used">Recently used</button>
-                  <button type="button" role="menuitemradio" data-sort="updated">Recently updated</button>
-                </div>
-              </div>
-              <button id="add-id" class="secondary-button" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add ID</span></button>
-              <button id="add-login" class="primary-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="add-label">Add login</span></button>
+        <div class="command-hero">
+          <div class="title-block">
+            <h2 id="list-title">All logins</h2>
+            <p class="hero-copy"><strong id="hero-review-copy">Exact-origin trust is measured before anything fills.</strong> <span id="hero-context-copy">Scheme, host, port, folder, state, and explicit action stay visible together.</span></p>
+            <div class="hero-facts" aria-label="Vault facts">
+              <span class="fact red" id="hero-review">Review</span>
+              <span class="fact" id="hero-count">Items</span>
+              <span class="fact green">AES-256-GCM</span>
+              <span class="fact green">No network</span>
             </div>
           </div>
-          <div id="backup-banner" class="banner" hidden>
-            <p><strong>Back up your vault.</strong> Your logins survive restarts, but removing KeyBit from the browser deletes them. An encrypted backup lets you restore them anywhere.</p>
-            <div class="banner-actions"><button id="banner-export" class="primary-button" type="button">Export backup</button><button id="banner-later" class="text-button" type="button">Remind me later</button></div>
-          </div>
-          <div id="items" class="item-list"></div>
+          <section class="mechanism" aria-label="Exact-origin mechanism">
+            <div class="mechanism-head"><span>Exact-origin mechanism</span><span>local vault sealed</span></div>
+            <svg viewBox="0 0 560 124" role="img" aria-label="Scheme, host, port, and folder must align before a credential can fill">
+              <path d="M42 62h478" stroke="currentColor" stroke-width="1.4" opacity=".9"/>
+              <path d="M42 29v66M518 29v66" stroke="currentColor" stroke-width="1" opacity=".9"/>
+              <path d="M42 32h476M42 27v10M518 27v10" stroke="#c93d27" stroke-width="1"/>
+              <rect x="65" y="43" width="72" height="38" fill="#171817"/>
+              <text x="101" y="66" fill="#fbfaf6" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">USER</text>
+              <rect x="168" y="43" width="78" height="38" fill="#fbfaf6" stroke="#171817"/>
+              <text x="207" y="59" fill="#62665f" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">SCHEME</text>
+              <text x="207" y="72" fill="#171817" font-family="IBM Plex Mono" font-size="11" font-weight="700" text-anchor="middle">HTTPS</text>
+              <rect x="270" y="43" width="112" height="38" fill="#fbfaf6" stroke="#171817"/>
+              <text x="326" y="59" fill="#62665f" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">HOST</text>
+              <text x="326" y="72" fill="#171817" font-family="IBM Plex Mono" font-size="11" font-weight="700" text-anchor="middle">EXACT HOST</text>
+              <rect x="406" y="43" width="52" height="38" fill="#fbfaf6" stroke="#171817"/>
+              <text x="432" y="59" fill="#62665f" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">PORT</text>
+              <text x="432" y="72" fill="#171817" font-family="IBM Plex Mono" font-size="11" font-weight="700" text-anchor="middle">443</text>
+              <rect x="482" y="43" width="52" height="38" fill="#c93d27"/>
+              <text x="508" y="59" fill="#fbfaf6" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">ACTION</text>
+              <text x="508" y="72" fill="#fbfaf6" font-family="IBM Plex Mono" font-size="11" font-weight="700" text-anchor="middle">FILL</text>
+              <path d="M168 96h264M168 91v10M432 91v10" stroke="#62665f" stroke-width="1"/>
+              <text x="300" y="111" fill="#62665f" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">MEASURED BEFORE TRUST</text>
+            </svg>
+            <div class="measure-strip" aria-label="Selected origin measurement">
+              <span class="measure-cell"><small>scheme</small><span id="hero-measure-scheme">https</span></span>
+              <span class="measure-cell"><small>host</small><span id="hero-measure-host">exact host</span></span>
+              <span class="measure-cell"><small>port</small><span id="hero-measure-port">443</span></span>
+              <span class="measure-cell"><small>folder</small><span id="hero-measure-folder">/</span></span>
+            </div>
+          </section>
         </div>
-        <aside id="detail" class="detail-pane" hidden aria-label="Item details"><div id="detail-view" class="detail-body"></div></aside>
+        <div class="list-workspace">
+          <div class="list-pane">
+            <div class="list-toolbar">
+              <div class="view-tools">
+                <button id="empty-trash" class="text-button danger" type="button" hidden>Empty trash</button>
+                <button id="env-edit" class="secondary-button" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Environments</span></button>
+                <div id="sort-anchor" class="menu-anchor">
+                  <button id="sort" class="secondary-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sort-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M7 17l-2.5-2.5M7 17l2.5-2.5M17 20V7M17 7l-2.5 2.5M17 7l2.5 2.5"/></svg><span id="sort-label">Name</span></button>
+                  <div id="sort-menu" class="menu" role="menu" aria-label="Sort by" hidden>
+                    <p class="menu-title">Sort by</p>
+                    <button type="button" role="menuitemradio" data-sort="name">Name</button>
+                    <button type="button" role="menuitemradio" data-sort="site">Website</button>
+                    <button type="button" role="menuitemradio" data-sort="used">Recently used</button>
+                    <button type="button" role="menuitemradio" data-sort="updated">Recently updated</button>
+                  </div>
+                </div>
+                <button id="add-id" class="secondary-button" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add ID</span></button>
+                <button id="add-login" class="primary-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="add-label">Add login</span></button>
+              </div>
+            </div>
+            <div id="backup-banner" class="banner" hidden>
+              <p><strong>Back up your vault.</strong> Your logins survive restarts, but removing KeyBit from the browser deletes them. An encrypted backup lets you restore them anywhere.</p>
+              <div class="banner-actions"><button id="banner-export" class="primary-button" type="button">Export backup</button><button id="banner-later" class="text-button" type="button">Remind me later</button></div>
+            </div>
+            <div id="items" class="item-list"></div>
+          </div>
+          <aside id="detail" class="detail-pane" hidden aria-label="Item details"><div id="detail-view" class="detail-body"></div></aside>
+        </div>
       </section>
 
       <section id="view-health" class="view" hidden>
@@ -224,7 +271,7 @@
           <div class="setting setting-action"><span class="switch-title">Theme</span>
             <div class="segmented" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-theme-choice="system">System</button><button type="button" role="radio" data-theme-choice="light">Light</button><button type="button" role="radio" data-theme-choice="dark">Dark</button></div></div>
           <div class="setting setting-action"><span class="switch-title">Accent</span>
-            <div class="segmented" role="radiogroup" aria-label="Accent color"><button type="button" role="radio" data-accent-choice="blue">Slate</button><button type="button" role="radio" data-accent-choice="neutral">Ink</button><button type="button" role="radio" data-accent-choice="gold">Eucalyptus</button></div></div>
+            <div class="segmented" role="radiogroup" aria-label="Accent color"><button type="button" role="radio" data-accent-choice="red">Signal red</button><button type="button" role="radio" data-accent-choice="ink">Ink</button></div></div>
           <div class="setting setting-action"><span class="switch-title">Text size</span>
             <div class="segmented" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-text-size="compact">Compact</button><button type="button" role="radio" data-text-size="default">Default</button><button type="button" role="radio" data-text-size="large">Large</button></div></div>
           <div class="setting setting-action"><span><span class="switch-title">Density</span><span class="switch-hint muted">Compact fits more rows on screen.</span></span>

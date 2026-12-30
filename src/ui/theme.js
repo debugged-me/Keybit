@@ -5,11 +5,12 @@
     if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     else delete document.documentElement.dataset.theme;
   };
+  const normalizeAccent = value => ({ blue: "ink", neutral: "ink", gold: "red", red: "red", ink: "ink" })[value] ?? "red";
   const applyUi = prefs => {
     const root = document.documentElement;
-    for (const [key, attr, fallback] of [["accent", "accent", ""], ["textSize", "text-size", "default"], ["density", "density", "comfortable"]]) {
+    for (const [key, attr, fallback] of [["accent", "accent", "red"], ["textSize", "text-size", "default"], ["density", "density", "comfortable"]]) {
       if (!(key in prefs)) continue; // Only touch the keys that were actually provided.
-      const value = prefs[key];
+      const value = key === "accent" ? normalizeAccent(prefs[key]) : prefs[key];
       if (value && value !== fallback) root.setAttribute(`data-${attr}`, value);
       else root.removeAttribute(`data-${attr}`);
     }
@@ -37,13 +38,14 @@
   };
   globalThis.keybitUi = {
     get: () => ({
-      accent: document.documentElement.getAttribute("data-accent") ?? "blue",
+      accent: document.documentElement.getAttribute("data-accent") ?? "red",
       textSize: document.documentElement.getAttribute("data-text-size") ?? "default",
       density: document.documentElement.getAttribute("data-density") ?? "comfortable"
     }),
     set: (key, value) => {
-      applyUi({ [key]: value });
-      return chrome.storage.local.set({ [key]: value });
+      const normalized = key === "accent" ? normalizeAccent(value) : value;
+      applyUi({ [key]: normalized });
+      return chrome.storage.local.set({ [key]: normalized });
     }
   };
 })();

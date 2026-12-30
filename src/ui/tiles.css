@@ -1,21 +1,13 @@
-/* Site tiles: the site's favicon (Chrome's local cache) over a two-letter carrier code on
-   the Pocket timetable label tones — slate, eucalyptus, bottle green, vermilion, ivory and carbon. */
-.tile { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 0; font-family: "Barlow Condensed", Arial, sans-serif; font-weight: 800; font-size: 14px; line-height: 1; background: var(--tile-bg); color: var(--tile-fg); box-shadow: inset 0 0 0 1px #00000014; }
+/* Site tiles: the site's favicon (the browser's local cache) over a measured two-letter carrier
+   code. Tones are graphite neutrals, with red and green reserved for state. */
+.tile { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 0; font-family: "IBM Plex Sans", Arial, sans-serif; font-weight: 700; font-size: 14px; line-height: 1; background: var(--tile-bg); color: var(--tile-fg); box-shadow: inset 0 0 0 1px #00000014; }
 .tile .favicon { position: absolute; inset: 0; width: 100%; height: 100%; padding: 3px; object-fit: contain; border-radius: inherit; box-sizing: border-box; }
 .tile.has-icon { color: transparent; }
 .tile svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tone-0 { --tile-bg: #1d6547; --tile-fg: #eef8f2; } .tone-1 { --tile-bg: #29443f; --tile-fg: #c6e7d8; }
-.tone-2 { --tile-bg: #536f64; --tile-fg: #eef8f2; } .tone-3 { --tile-bg: #c6e7d8; --tile-fg: #17211e; }
-.tone-4 { --tile-bg: #eef8f2; --tile-fg: #29443f; } .tone-5 { --tile-bg: #5f7f72; --tile-fg: #eef8f2; }
-.tone-6 { --tile-bg: #d4e2db; --tile-fg: #29443f; } .tone-7 { --tile-bg: #c43d2d; --tile-fg: #eef8f2; }
+.tone-0 { --tile-bg: #16191d; --tile-fg: #f4f6f5; } .tone-1 { --tile-bg: #384148; --tile-fg: #f4f6f5; }
+.tone-2 { --tile-bg: #5f6a70; --tile-fg: #f4f6f5; } .tone-3 { --tile-bg: #cf3f25; --tile-fg: #ffffff; }
+.tone-4 { --tile-bg: #e6eaea; --tile-fg: #16191d; } .tone-5 { --tile-bg: #8b959b; --tile-fg: #ffffff; }
+.tone-6 { --tile-bg: #c6cdcb; --tile-fg: #16191d; } .tone-7 { --tile-bg: #147a4d; --tile-fg: #ffffff; }
 .tone-key { --tile-bg: var(--accent); --tile-fg: var(--accent-text); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile { box-shadow: inset 0 0 0 1px #ffffff12; }
-:root:not([data-theme="light"]) .tone-0 { --tile-bg: #17452f; --tile-fg: #eef8f2; } :root:not([data-theme="light"]) .tone-1 { --tile-bg: #29443f; --tile-fg: #c6e7d8; }
-:root:not([data-theme="light"]) .tone-2 { --tile-bg: #536f64; --tile-fg: #eef8f2; } :root:not([data-theme="light"]) .tone-3 { --tile-bg: #c6e7d8; --tile-fg: #17211e; }
-:root:not([data-theme="light"]) .tone-4 { --tile-bg: #eef8f2; --tile-fg: #29443f; } :root:not([data-theme="light"]) .tone-5 { --tile-bg: #5f7f72; --tile-fg: #eef8f2; }
-:root:not([data-theme="light"]) .tone-6 { --tile-bg: #d4e2db; --tile-fg: #29443f; } :root:not([data-theme="light"]) .tone-7 { --tile-bg: #c43d2d; --tile-fg: #eef8f2; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile { box-shadow: inset 0 0 0 1px #ffffff12; } }
 :root[data-theme="dark"] .tile { box-shadow: inset 0 0 0 1px #ffffff12; }
-:root[data-theme="dark"] .tone-0 { --tile-bg: #17452f; --tile-fg: #eef8f2; } :root[data-theme="dark"] .tone-1 { --tile-bg: #29443f; --tile-fg: #c6e7d8; }
-:root[data-theme="dark"] .tone-2 { --tile-bg: #536f64; --tile-fg: #eef8f2; } :root[data-theme="dark"] .tone-3 { --tile-bg: #c6e7d8; --tile-fg: #17211e; }
-:root[data-theme="dark"] .tone-4 { --tile-bg: #eef8f2; --tile-fg: #29443f; } :root[data-theme="dark"] .tone-5 { --tile-bg: #5f7f72; --tile-fg: #eef8f2; }
-:root[data-theme="dark"] .tone-6 { --tile-bg: #d4e2db; --tile-fg: #29443f; } :root[data-theme="dark"] .tone-7 { --tile-bg: #c43d2d; --tile-fg: #eef8f2; }

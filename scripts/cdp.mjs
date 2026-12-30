@@ -1,5 +1,6 @@
 // A small Chrome DevTools Protocol harness for KeyBit's browser scripts. Uses isolated temporary profiles only.
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,7 +8,16 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 export { delay };
 export const root = process.cwd();
-export const browserPath = process.env.KEYBIT_BROWSER || '/Applications/Helium.app/Contents/MacOS/Helium';
+const browserCandidates = [
+  '/Applications/Helium.app/Contents/MacOS/Helium',
+  '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/usr/bin/google-chrome'
+];
+export const browserPath = process.env.KEYBIT_BROWSER || browserCandidates.find(path => existsSync(path)) || browserCandidates[0];
 
 export async function launch(profile, extraArgs = []) {
   const scratch = profile ? null : await mkdtemp(join(tmpdir(), 'keybit-cdp-'));

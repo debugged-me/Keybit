@@ -57,7 +57,7 @@ try {
   // 1. The dropdown on a sign-in page.
   const login = await page(`${site}/`);
   await send("Target.activateTarget", { targetId: login.targetId });
-  await viewport(login.session, 1120, 700, 2); await theme(login.session, "light");
+  await viewport(login.session, 1120, 700, 1); await theme(login.session, "light");
   await evaluate(login.session, 'document.querySelector("#email").focus()');
   const panel = await frameTarget("/src/inline/panel.html#");
   await theme(panel, "light");
@@ -77,12 +77,13 @@ try {
   await framed("2-save", "Saves new passwords, asks before changing one", "KeyBit names the exact login it would update, and keeps old passwords in history.", await capture(login.session));
 
   // 3. The app window with a login's details and its 2FA code.
-  await viewport(app.session, 1120, 700, 2); await theme(app.session, "light");
+  await viewport(app.session, 1120, 700, 1); await theme(app.session, "light");
   await evaluate(app.session, 'location.hash = "#logins"; location.reload()');
   await delay(800);
   await waitFor(app.session, '!document.querySelector("#app").hidden && document.querySelectorAll("#items .login-item").length > 5');
   await evaluate(app.session, '[...document.querySelectorAll("#items .login-item")].find(row => row.textContent.includes("admin@northwind")).click()');
   await waitFor(app.session, '/^\\d{3} \\d{3}$/.test(document.querySelector(".totp-code")?.textContent ?? "")');
+  await delay(300);
   await framed("3-app", "Everything in one calm place", "Search, favorites, secure notes, 2FA codes, and password history.", await capture(app.session));
 
   // 4. Projects: one project's logins grouped by environment, in dark mode.

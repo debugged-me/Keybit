@@ -63,7 +63,7 @@ try {
   await delay(500);
   await browser.shot(vault.session, join(out, "03-vault-detail.png"));
 
-  // 4. Settings view (accent picker etc).
+  // 4. Settings view.
   await browser.evaluate(vault.session, `document.querySelector('[data-view="settings"]')?.click() ?? true`);
   await delay(450);
   await browser.shot(vault.session, join(out, "04-vault-settings.png"));
